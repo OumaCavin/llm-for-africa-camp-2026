@@ -1,0 +1,13 @@
+word,tokenizer,pieces,split
+zentelaziyehlukahlukakusuka,NLLB-200,7,·zente | lazi | ye | hluka | hluk | akus | uka
+zentelaziyehlukahlukakusuka,Qwen2.5 (general LLM),12,zent | el | az | iy | eh | l | uk | ahl | uk | ak | us | uka
+zentelaziyehlukahlukakusuka,GPT-2 (2019),14,z | ent | el | azi | ye | h | lu | k | ah | lu | k | ak | us | uka
+izishushuluziziphenukela,NLLB-200,7,·iz | ish | ush | ulu | zizi | phen | ukela
+izishushuluziziphenukela,Qwen2.5 (general LLM),10,iz | ish | ush | ul | uz | iz | iph | enu | k | ela
+izishushuluziziphenukela,GPT-2 (2019),10,iz | ish | ush | ul | uz | iz | ip | hen | uke | la
+kweziyisishiyagalolunye,NLLB-200,5,·kwezi | yis | ishiya | gal | olunye
+kweziyisishiyagalolunye,Qwen2.5 (general LLM),11,k | we | zi | y | is | ish | iy | agal | ol | un | ye
+kweziyisishiyagalolunye,GPT-2 (2019),12,k | we | z | iy | is | ish | iy | ag | al | ol | un | ye
+okungokwezobuchwepheshe,NLLB-200,5,·okung | ok | wez | obu | chwepheshe
+okungokwezobuchwepheshe,Qwen2.5 (general LLM),11,ok | ung | ok | we | z | ob | uch | w | ep | hes | he
+okungokwezobuchwepheshe,GPT-2 (2019),11,ok | ung | ok | we | z | ob | uch | w | ep | hes | he

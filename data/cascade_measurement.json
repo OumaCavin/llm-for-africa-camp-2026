@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-12-15 11:04 UTC",
+  "device": "cpu",
+  "clips": [],
+  "seed": 1,
+  "clip_ids": [
+    126,
+    78,
+    63,
+    92,
+    189,
+    91,
+    187,
+    216
+  ],
+  "models": {
+    "language_id": "UBC-NLP/Simba-SLID-49",
+    "asr": "dsfsi-anv/whisper-large-v3-turbo-anv-zul",
+    "translation": "facebook/nllb-200-distilled-600M",
+    "tts": "k2-fsa/OmniVoice"
+  },
+  "gate": 0.6,
+  "language_id": {
+    "seconds_per_clip": 7.224,
+    "isiZulu_named_for": "1/8",
+    "nguni_family": "7/8",
+    "below_gate": "2/8"
+  },
+  "timing_seconds_per_clip": {
+    "1 spoken language ID": 7.224
+  }
+}

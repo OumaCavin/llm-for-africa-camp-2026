@@ -1,0 +1,133 @@
+language,stage,model,result,evidence,licence
+isiZulu,1 Spoken language ID,Simba-SLID-49,✓,label 'zul' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+isiZulu,1 Spoken language ID,MMS-LID-256,✓,label 'zul' in config.json,CC-BY-NC-4.0
+isiZulu,2 ASR,Whisper (stock),·,<|zu|> not in lang_to_id,MIT
+isiZulu,2 ASR,DSFSI Whisper,✓,dsfsi-anv/whisper-large-v3-turbo-anv-zul exists,MIT; its training data bars voice synthesis (check)
+isiZulu,2 ASR,MMS-1b-all adapter,✓,adapter.zul.safetensors present,CC-BY-NC-4.0
+isiZulu,3 Translation,NLLB-200,✓,token zul_Latn in the tokenizer,CC-BY-NC-4.0
+isiZulu,3 Translation,MADLAD-400,✓,card lists zu,Apache-2.0
+isiZulu,3 Translation,AfriNLLB,✓,card lists zu,CC-BY-NC-4.0
+isiZulu,4 TTS,MMS-TTS,·,no facebook/mms-tts-zul,CC-BY-NC-4.0
+isiZulu,4 TTS,OmniVoice,✓,card lists zu,"code Apache-2.0, weights CC-BY-NC"
+isiZulu,4 TTS,Sema Afro TTS,✓,card lists zu,Apache-2.0
+English,1 Spoken language ID,Simba-SLID-49,✓,label 'eng' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+English,1 Spoken language ID,MMS-LID-256,✓,label 'eng' in config.json,CC-BY-NC-4.0
+English,2 ASR,Whisper (stock),✓,<|en|> in lang_to_id,MIT
+English,2 ASR,DSFSI Whisper,·,no dsfsi-anv/whisper-large-v3-turbo-anv-eng,MIT; its training data bars voice synthesis (check)
+English,2 ASR,MMS-1b-all adapter,✓,adapter.eng.safetensors present,CC-BY-NC-4.0
+English,3 Translation,NLLB-200,✓,token eng_Latn in the tokenizer,CC-BY-NC-4.0
+English,3 Translation,MADLAD-400,✓,card lists en,Apache-2.0
+English,3 Translation,AfriNLLB,✓,card lists en,CC-BY-NC-4.0
+English,4 TTS,MMS-TTS,✓,facebook/mms-tts-eng exists,CC-BY-NC-4.0
+English,4 TTS,OmniVoice,✓,card lists en,"code Apache-2.0, weights CC-BY-NC"
+English,4 TTS,Sema Afro TTS,✓,card lists en,Apache-2.0
+isiXhosa,1 Spoken language ID,Simba-SLID-49,✓,label 'xho' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+isiXhosa,1 Spoken language ID,MMS-LID-256,✓,label 'xho' in config.json,CC-BY-NC-4.0
+isiXhosa,2 ASR,Whisper (stock),·,<|xh|> not in lang_to_id,MIT
+isiXhosa,2 ASR,DSFSI Whisper,✓,dsfsi-anv/za-anv-multilingual-whisper-v3-turbo card lists xho,MIT; its training data bars voice synthesis (check)
+isiXhosa,2 ASR,MMS-1b-all adapter,✓,adapter.xho.safetensors present,CC-BY-NC-4.0
+isiXhosa,3 Translation,NLLB-200,✓,token xho_Latn in the tokenizer,CC-BY-NC-4.0
+isiXhosa,3 Translation,MADLAD-400,✓,card lists xh,Apache-2.0
+isiXhosa,3 Translation,AfriNLLB,·,not on the model card,CC-BY-NC-4.0
+isiXhosa,4 TTS,MMS-TTS,·,no facebook/mms-tts-xho,CC-BY-NC-4.0
+isiXhosa,4 TTS,OmniVoice,✓,card lists xh,"code Apache-2.0, weights CC-BY-NC"
+isiXhosa,4 TTS,Sema Afro TTS,✓,card lists xh,Apache-2.0
+Afrikaans,1 Spoken language ID,Simba-SLID-49,✓,label 'afr' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+Afrikaans,1 Spoken language ID,MMS-LID-256,✓,label 'afr' in config.json,CC-BY-NC-4.0
+Afrikaans,2 ASR,Whisper (stock),✓,<|af|> in lang_to_id,MIT
+Afrikaans,2 ASR,DSFSI Whisper,·,no dsfsi-anv/whisper-large-v3-turbo-anv-afr,MIT; its training data bars voice synthesis (check)
+Afrikaans,2 ASR,MMS-1b-all adapter,✓,adapter.afr.safetensors present,CC-BY-NC-4.0
+Afrikaans,3 Translation,NLLB-200,✓,token afr_Latn in the tokenizer,CC-BY-NC-4.0
+Afrikaans,3 Translation,MADLAD-400,✓,card lists af,Apache-2.0
+Afrikaans,3 Translation,AfriNLLB,✓,card lists af,CC-BY-NC-4.0
+Afrikaans,4 TTS,MMS-TTS,·,no facebook/mms-tts-afr,CC-BY-NC-4.0
+Afrikaans,4 TTS,OmniVoice,✓,card lists af,"code Apache-2.0, weights CC-BY-NC"
+Afrikaans,4 TTS,Sema Afro TTS,✓,card lists af,Apache-2.0
+Sepedi,1 Spoken language ID,Simba-SLID-49,✓,label 'nso' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+Sepedi,1 Spoken language ID,MMS-LID-256,✓,label 'nso' in config.json,CC-BY-NC-4.0
+Sepedi,2 ASR,Whisper (stock),·,no Whisper language code,MIT
+Sepedi,2 ASR,DSFSI Whisper,·,no dsfsi-anv/whisper-large-v3-turbo-anv-nso,MIT; its training data bars voice synthesis (check)
+Sepedi,2 ASR,MMS-1b-all adapter,✓,adapter.nso.safetensors present,CC-BY-NC-4.0
+Sepedi,3 Translation,NLLB-200,✓,token nso_Latn in the tokenizer,CC-BY-NC-4.0
+Sepedi,3 Translation,MADLAD-400,✓,card lists nso,Apache-2.0
+Sepedi,3 Translation,AfriNLLB,·,not on the model card,CC-BY-NC-4.0
+Sepedi,4 TTS,MMS-TTS,·,no facebook/mms-tts-nso,CC-BY-NC-4.0
+Sepedi,4 TTS,OmniVoice,✓,card lists nso,"code Apache-2.0, weights CC-BY-NC"
+Sepedi,4 TTS,Sema Afro TTS,✓,card lists nso,Apache-2.0
+Sesotho,1 Spoken language ID,Simba-SLID-49,✓,label 'sot' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+Sesotho,1 Spoken language ID,MMS-LID-256,✓,label 'sot' in config.json,CC-BY-NC-4.0
+Sesotho,2 ASR,Whisper (stock),·,no Whisper language code,MIT
+Sesotho,2 ASR,DSFSI Whisper,✓,dsfsi-anv/whisper-large-v3-turbo-anv-sot exists,MIT; its training data bars voice synthesis (check)
+Sesotho,2 ASR,MMS-1b-all adapter,·,adapter.sot.safetensors absent,CC-BY-NC-4.0
+Sesotho,3 Translation,NLLB-200,✓,token sot_Latn in the tokenizer,CC-BY-NC-4.0
+Sesotho,3 Translation,MADLAD-400,✓,card lists st,Apache-2.0
+Sesotho,3 Translation,AfriNLLB,·,not on the model card,CC-BY-NC-4.0
+Sesotho,4 TTS,MMS-TTS,·,no facebook/mms-tts-sot,CC-BY-NC-4.0
+Sesotho,4 TTS,OmniVoice,·,not on the model card,"code Apache-2.0, weights CC-BY-NC"
+Sesotho,4 TTS,Sema Afro TTS,·,not on the model card,Apache-2.0
+Setswana,1 Spoken language ID,Simba-SLID-49,✓,label 'tsn' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+Setswana,1 Spoken language ID,MMS-LID-256,✓,label 'tsn' in config.json,CC-BY-NC-4.0
+Setswana,2 ASR,Whisper (stock),·,no Whisper language code,MIT
+Setswana,2 ASR,DSFSI Whisper,✓,dsfsi-anv/whisper-large-v3-turbo-anv-tsn exists,MIT; its training data bars voice synthesis (check)
+Setswana,2 ASR,MMS-1b-all adapter,·,adapter.tsn.safetensors absent,CC-BY-NC-4.0
+Setswana,3 Translation,NLLB-200,✓,token tsn_Latn in the tokenizer,CC-BY-NC-4.0
+Setswana,3 Translation,MADLAD-400,✓,card lists tn,Apache-2.0
+Setswana,3 Translation,AfriNLLB,·,not on the model card,CC-BY-NC-4.0
+Setswana,4 TTS,MMS-TTS,·,no facebook/mms-tts-tsn,CC-BY-NC-4.0
+Setswana,4 TTS,OmniVoice,✓,card lists tn,"code Apache-2.0, weights CC-BY-NC"
+Setswana,4 TTS,Sema Afro TTS,·,not on the model card,Apache-2.0
+siSwati,1 Spoken language ID,Simba-SLID-49,✓,label 'ssw' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+siSwati,1 Spoken language ID,MMS-LID-256,✓,label 'ssw' in config.json,CC-BY-NC-4.0
+siSwati,2 ASR,Whisper (stock),·,no Whisper language code,MIT
+siSwati,2 ASR,DSFSI Whisper,·,no dsfsi-anv/whisper-large-v3-turbo-anv-ssw,MIT; its training data bars voice synthesis (check)
+siSwati,2 ASR,MMS-1b-all adapter,·,adapter.ssw.safetensors absent,CC-BY-NC-4.0
+siSwati,3 Translation,NLLB-200,✓,token ssw_Latn in the tokenizer,CC-BY-NC-4.0
+siSwati,3 Translation,MADLAD-400,✓,card lists ss,Apache-2.0
+siSwati,3 Translation,AfriNLLB,·,not on the model card,CC-BY-NC-4.0
+siSwati,4 TTS,MMS-TTS,·,no facebook/mms-tts-ssw,CC-BY-NC-4.0
+siSwati,4 TTS,OmniVoice,·,not on the model card,"code Apache-2.0, weights CC-BY-NC"
+siSwati,4 TTS,Sema Afro TTS,·,not on the model card,Apache-2.0
+Tshivenda,1 Spoken language ID,Simba-SLID-49,✓,label 'ven' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+Tshivenda,1 Spoken language ID,MMS-LID-256,✓,label 'ven' in config.json,CC-BY-NC-4.0
+Tshivenda,2 ASR,Whisper (stock),·,no Whisper language code,MIT
+Tshivenda,2 ASR,DSFSI Whisper,✓,dsfsi-anv/whisper-large-v3-turbo-anv-ven exists,MIT; its training data bars voice synthesis (check)
+Tshivenda,2 ASR,MMS-1b-all adapter,·,adapter.ven.safetensors absent,CC-BY-NC-4.0
+Tshivenda,3 Translation,NLLB-200,·,token ven_Latn not in the tokenizer,CC-BY-NC-4.0
+Tshivenda,3 Translation,MADLAD-400,✓,card lists ve,Apache-2.0
+Tshivenda,3 Translation,AfriNLLB,·,not on the model card,CC-BY-NC-4.0
+Tshivenda,4 TTS,MMS-TTS,·,no facebook/mms-tts-ven,CC-BY-NC-4.0
+Tshivenda,4 TTS,OmniVoice,·,not on the model card,"code Apache-2.0, weights CC-BY-NC"
+Tshivenda,4 TTS,Sema Afro TTS,·,not on the model card,Apache-2.0
+Xitsonga,1 Spoken language ID,Simba-SLID-49,✓,label 'tso' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+Xitsonga,1 Spoken language ID,MMS-LID-256,✓,label 'tso' in config.json,CC-BY-NC-4.0
+Xitsonga,2 ASR,Whisper (stock),·,no Whisper language code,MIT
+Xitsonga,2 ASR,DSFSI Whisper,✓,dsfsi-anv/whisper-large-v3-turbo-anv-tso exists,MIT; its training data bars voice synthesis (check)
+Xitsonga,2 ASR,MMS-1b-all adapter,✓,adapter.tso.safetensors present,CC-BY-NC-4.0
+Xitsonga,3 Translation,NLLB-200,✓,token tso_Latn in the tokenizer,CC-BY-NC-4.0
+Xitsonga,3 Translation,MADLAD-400,✓,card lists ts,Apache-2.0
+Xitsonga,3 Translation,AfriNLLB,·,not on the model card,CC-BY-NC-4.0
+Xitsonga,4 TTS,MMS-TTS,✓,facebook/mms-tts-tso exists,CC-BY-NC-4.0
+Xitsonga,4 TTS,OmniVoice,·,not on the model card,"code Apache-2.0, weights CC-BY-NC"
+Xitsonga,4 TTS,Sema Afro TTS,·,not on the model card,Apache-2.0
+isiNdebele,1 Spoken language ID,Simba-SLID-49,✓,label 'nbl' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+isiNdebele,1 Spoken language ID,MMS-LID-256,·,label 'nbl' not in config.json,CC-BY-NC-4.0
+isiNdebele,2 ASR,Whisper (stock),·,no Whisper language code,MIT
+isiNdebele,2 ASR,DSFSI Whisper,✓,dsfsi-anv/za-anv-multilingual-whisper-v3-turbo card lists nbl,MIT; its training data bars voice synthesis (check)
+isiNdebele,2 ASR,MMS-1b-all adapter,·,adapter.nbl.safetensors absent,CC-BY-NC-4.0
+isiNdebele,3 Translation,NLLB-200,·,token nbl_Latn not in the tokenizer,CC-BY-NC-4.0
+isiNdebele,3 Translation,MADLAD-400,✓,card lists nr,Apache-2.0
+isiNdebele,3 Translation,AfriNLLB,·,not on the model card,CC-BY-NC-4.0
+isiNdebele,4 TTS,MMS-TTS,·,no facebook/mms-tts-nbl,CC-BY-NC-4.0
+isiNdebele,4 TTS,OmniVoice,·,not on the model card,"code Apache-2.0, weights CC-BY-NC"
+isiNdebele,4 TTS,Sema Afro TTS,·,not on the model card,Apache-2.0
+Kiswahili,1 Spoken language ID,Simba-SLID-49,✓,label 'swh' in config.json,CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)
+Kiswahili,1 Spoken language ID,MMS-LID-256,✓,label 'swh' in config.json,CC-BY-NC-4.0
+Kiswahili,2 ASR,Whisper (stock),✓,<|sw|> in lang_to_id,MIT
+Kiswahili,2 ASR,DSFSI Whisper,·,no dsfsi-anv/whisper-large-v3-turbo-anv-swh,MIT; its training data bars voice synthesis (check)
+Kiswahili,2 ASR,MMS-1b-all adapter,✓,adapter.swh.safetensors present,CC-BY-NC-4.0
+Kiswahili,3 Translation,NLLB-200,✓,token swh_Latn in the tokenizer,CC-BY-NC-4.0
+Kiswahili,3 Translation,MADLAD-400,✓,card lists sw,Apache-2.0
+Kiswahili,3 Translation,AfriNLLB,✓,card lists sw,CC-BY-NC-4.0
+Kiswahili,4 TTS,MMS-TTS,✓,facebook/mms-tts-swh exists,CC-BY-NC-4.0
+Kiswahili,4 TTS,OmniVoice,✓,card lists sw,"code Apache-2.0, weights CC-BY-NC"
+Kiswahili,4 TTS,Sema Afro TTS,✓,card lists sw,Apache-2.0

@@ -1,0 +1,93 @@
+{
+  "source": "Hugging Face Hub, counted live by scripts/data_gap.py",
+  "wikipedia_dataset": "wikimedia/wikipedia",
+  "wikipedia_snapshot": "20231101",
+  "vukuzenzele_dataset": "dsfsi/vukuzenzele-sentence-aligned",
+  "english_to_isizulu_article_ratio": 554.3,
+  "rows": [
+    {
+      "language": "isiZulu",
+      "iso639_1": "zu",
+      "iso639_3": "zul",
+      "Wikipedia articles": 11561,
+      "Vuk'uzenzele pairs with English": 3780
+    },
+    {
+      "language": "English",
+      "iso639_1": "en",
+      "iso639_3": "eng",
+      "Wikipedia articles": 6407814,
+      "Vuk'uzenzele pairs with English": ""
+    },
+    {
+      "language": "isiXhosa",
+      "iso639_1": "xh",
+      "iso639_3": "xho",
+      "Wikipedia articles": 1883,
+      "Vuk'uzenzele pairs with English": 3804
+    },
+    {
+      "language": "Afrikaans",
+      "iso639_1": "af",
+      "iso639_3": "afr",
+      "Wikipedia articles": 112518,
+      "Vuk'uzenzele pairs with English": 3801
+    },
+    {
+      "language": "Sepedi",
+      "iso639_1": null,
+      "iso639_3": "nso",
+      "Wikipedia articles": 8650,
+      "Vuk'uzenzele pairs with English": 3738
+    },
+    {
+      "language": "Sesotho",
+      "iso639_1": "st",
+      "iso639_3": "sot",
+      "Wikipedia articles": 1099,
+      "Vuk'uzenzele pairs with English": 3817
+    },
+    {
+      "language": "Setswana",
+      "iso639_1": "tn",
+      "iso639_3": "tsn",
+      "Wikipedia articles": 1585,
+      "Vuk'uzenzele pairs with English": 3596
+    },
+    {
+      "language": "siSwati",
+      "iso639_1": "ss",
+      "iso639_3": "ssw",
+      "Wikipedia articles": 945,
+      "Vuk'uzenzele pairs with English": 3804
+    },
+    {
+      "language": "Tshivenda",
+      "iso639_1": "ve",
+      "iso639_3": "ven",
+      "Wikipedia articles": 840,
+      "Vuk'uzenzele pairs with English": 399
+    },
+    {
+      "language": "Xitsonga",
+      "iso639_1": "ts",
+      "iso639_3": "tso",
+      "Wikipedia articles": 785,
+      "Vuk'uzenzele pairs with English": 3748
+    },
+    {
+      "language": "isiNdebele",
+      "iso639_1": "nr",
+      "iso639_3": "nbl",
+      "Wikipedia articles": 0,
+      "Vuk'uzenzele pairs with English": 297
+    },
+    {
+      "language": "Kiswahili",
+      "iso639_1": "sw",
+      "iso639_3": "swh",
+      "Wikipedia articles": 78587,
+      "Vuk'uzenzele pairs with English": ""
+    }
+  ]
+}

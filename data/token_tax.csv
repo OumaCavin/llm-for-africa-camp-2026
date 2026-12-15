@@ -1,0 +1,4 @@
+tokenizer,model,isiZulu tokens,English tokens,isiZulu / English
+NLLB-200,facebook/nllb-200-distilled-600M,11312,9180,1.2322
+Qwen2.5 (general LLM),Qwen/Qwen2.5-0.5B-Instruct,18014,8257,2.1817
+GPT-2 (2019),openai-community/gpt2,19532,8111,2.4081

@@ -1,0 +1,13 @@
+language,1 Spoken language ID | Simba-SLID-49,1 Spoken language ID | MMS-LID-256,1 Spoken language ID | any,2 ASR | Whisper (stock),2 ASR | DSFSI Whisper,2 ASR | MMS-1b-all adapter,2 ASR | any,3 Translation | NLLB-200,3 Translation | MADLAD-400,3 Translation | AfriNLLB,3 Translation | any,4 TTS | MMS-TTS,4 TTS | OmniVoice,4 TTS | Sema Afro TTS,4 TTS | any,Cascade | all 4 stages
+isiZulu,✓,✓,✓,·,✓,✓,✓,✓,✓,✓,✓,·,✓,✓,✓,✓
+English,✓,✓,✓,✓,·,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓
+isiXhosa,✓,✓,✓,·,✓,✓,✓,✓,✓,·,✓,·,✓,✓,✓,✓
+Afrikaans,✓,✓,✓,✓,·,✓,✓,✓,✓,✓,✓,·,✓,✓,✓,✓
+Sepedi,✓,✓,✓,·,·,✓,✓,✓,✓,·,✓,·,✓,✓,✓,✓
+Sesotho,✓,✓,✓,·,✓,·,✓,✓,✓,·,✓,·,·,·,·,·
+Setswana,✓,✓,✓,·,✓,·,✓,✓,✓,·,✓,·,✓,·,✓,✓
+siSwati,✓,✓,✓,·,·,·,·,✓,✓,·,✓,·,·,·,·,·
+Tshivenda,✓,✓,✓,·,✓,·,✓,·,✓,·,✓,·,·,·,·,·
+Xitsonga,✓,✓,✓,·,✓,✓,✓,✓,✓,·,✓,✓,·,·,✓,✓
+isiNdebele,✓,·,✓,·,✓,·,✓,·,✓,·,✓,·,·,·,·,·
+Kiswahili,✓,✓,✓,✓,·,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓

@@ -1,0 +1,143 @@
+# Languages of the speech-to-speech translator (LLM for Africa Camp 2026, Day 1).
+#
+# One row per language. The coverage checker (scripts/coverage.py) reads this file and
+# queries the Hugging Face Hub for every model/language pair; nothing is typed in by hand.
+#
+# The model codes below are the codes each model family WOULD use for the language. They are
+# not claims of support: coverage.py checks every one of them live on the Hub (tokenizer
+# language tokens, adapter files, repository existence, model-card language tags).
+#
+#   status       focus     = built end to end in the labs (isiZulu <-> English)
+#                candidate = in the coverage table; a participant can switch a lab to it
+#   iso639_1/3   ISO 639 codes (FLEURS and most model cards use 639-1, MMS and Simba use 639-3)
+#   fleurs       google/fleurs config, if the language is in FLEURS
+#   nllb         NLLB-200 / AfriNLLB language token
+#   madlad       MADLAD-400 target-language token
+#   mms          facebook/mms-1b-all adapter code (also used for facebook/mms-tts-<code>)
+#   simba_slid   label in UBC-NLP/Simba-SLID-49
+#   dsfsi_asr    suffix of dsfsi-anv/whisper-large-v3-turbo-anv-<code>
+#   whisper      stock Whisper language token (without the angle brackets)
+#
+# South Africa's twelfth official language, South African Sign Language (SASL, ISO 639-3 sfs),
+# is listed at the end. It has no speech path: a speech-to-speech translator cannot serve it,
+# and it needs sign-language video models instead. It stays in the table so that the gap is
+# visible.
+
+languages:
+  - id: zul
+    name: isiZulu
+    english_name: Zulu
+    iso639_1: zu
+    iso639_3: zul
+    official_za: true
+    status: focus
+    codes: {fleurs: zu_za, nllb: zul_Latn, madlad: "<2zu>", mms: zul, simba_slid: zul, dsfsi_asr: zul, whisper: zu}
+
+  - id: eng
+    name: English
+    english_name: English
+    iso639_1: en
+    iso639_3: eng
+    official_za: true
+    status: focus
+    codes: {fleurs: en_us, nllb: eng_Latn, madlad: "<2en>", mms: eng, simba_slid: eng, dsfsi_asr: eng, whisper: en}
+
+  - id: xho
+    name: isiXhosa
+    english_name: Xhosa
+    iso639_1: xh
+    iso639_3: xho
+    official_za: true
+    status: candidate
+    codes: {fleurs: xh_za, nllb: xho_Latn, madlad: "<2xh>", mms: xho, simba_slid: xho, dsfsi_asr: xho, whisper: xh}
+
+  - id: afr
+    name: Afrikaans
+    english_name: Afrikaans
+    iso639_1: af
+    iso639_3: afr
+    official_za: true
+    status: candidate
+    codes: {fleurs: af_za, nllb: afr_Latn, madlad: "<2af>", mms: afr, simba_slid: afr, dsfsi_asr: afr, whisper: af}
+
+  - id: nso
+    name: Sepedi
+    english_name: Northern Sotho
+    iso639_1: null
+    iso639_3: nso
+    official_za: true
+    status: candidate
+    codes: {fleurs: nso_za, nllb: nso_Latn, madlad: "<2nso>", mms: nso, simba_slid: nso, dsfsi_asr: nso, whisper: null}
+
+  - id: sot
+    name: Sesotho
+    english_name: Southern Sotho
+    iso639_1: st
+    iso639_3: sot
+    official_za: true
+    status: candidate
+    codes: {fleurs: null, nllb: sot_Latn, madlad: "<2st>", mms: sot, simba_slid: sot, dsfsi_asr: sot, whisper: null}
+
+  - id: tsn
+    name: Setswana
+    english_name: Tswana
+    iso639_1: tn
+    iso639_3: tsn
+    official_za: true
+    status: candidate
+    codes: {fleurs: null, nllb: tsn_Latn, madlad: "<2tn>", mms: tsn, simba_slid: tsn, dsfsi_asr: tsn, whisper: null}
+
+  - id: ssw
+    name: siSwati
+    english_name: Swati
+    iso639_1: ss
+    iso639_3: ssw
+    official_za: true
+    status: candidate
+    codes: {fleurs: null, nllb: ssw_Latn, madlad: "<2ss>", mms: ssw, simba_slid: ssw, dsfsi_asr: ssw, whisper: null}
+
+  - id: ven
+    name: Tshivenda
+    english_name: Venda
+    iso639_1: ve
+    iso639_3: ven
+    official_za: true
+    status: candidate
+    codes: {fleurs: null, nllb: ven_Latn, madlad: "<2ve>", mms: ven, simba_slid: ven, dsfsi_asr: ven, whisper: null}
+
+  - id: tso
+    name: Xitsonga
+    english_name: Tsonga
+    iso639_1: ts
+    iso639_3: tso
+    official_za: true
+    status: candidate
+    codes: {fleurs: null, nllb: tso_Latn, madlad: "<2ts>", mms: tso, simba_slid: tso, dsfsi_asr: tso, whisper: null}
+
+  - id: nbl
+    name: isiNdebele
+    english_name: Southern Ndebele
+    iso639_1: nr
+    iso639_3: nbl
+    official_za: true
+    status: candidate
+    codes: {fleurs: null, nllb: nbl_Latn, madlad: "<2nr>", mms: nbl, simba_slid: nbl, dsfsi_asr: nbl, whisper: null}
+
+  - id: swh
+    name: Kiswahili
+    english_name: Swahili
+    iso639_1: sw
+    iso639_3: swh
+    official_za: false
+    status: candidate
+    codes: {fleurs: sw_ke, nllb: swh_Latn, madlad: "<2sw>", mms: swh, simba_slid: swh, dsfsi_asr: swh, whisper: sw}
+
+# Not a speech language: no row in the coverage table's model columns.
+sign_languages:
+  - id: sfs
+    name: South African Sign Language
+    iso639_3: sfs
+    official_za: true
+    note: >-
+      Official since 2023 (Constitution Eighteenth Amendment Act). A visual-gestural language with no speech or
+      text path, so ASR, text translation and TTS do not apply: serving it needs sign-language video data and models.

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Intermediate stage results (regenerate with scripts/cascade_measurement.py)
+data/cache/
+
+# Large model artefacts stay out of the repository
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store

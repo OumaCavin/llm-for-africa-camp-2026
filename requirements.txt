@@ -1,0 +1,22 @@
+# Dependencies for the Day 1 measurement scripts.
+#
+# The coverage checker and the data-gap counter need only the standard library plus
+# requests, PyYAML and pandas: they query the Hugging Face Hub's HTTP API and never
+# download a model.
+#
+# The token-tax and cascade scripts additionally download tokenizers and models.
+
+requests>=2.31
+PyYAML>=6.0
+pandas>=2.0
+
+# Tokenizers and metrics for the token tax and the cascade measurement.
+torch>=2.0
+transformers>=4.44
+tokenizers>=0.19
+huggingface_hub>=0.24
+jiwer>=3.0
+sacrebleu>=2.4
+soundfile>=0.12
+pyarrow>=15.0
+numpy>=1.26

@@ -79,6 +79,41 @@ a list of twelve.
 
 ---
 
+## What the research literature says about this exact problem
+
+The choice is not only a design preference; it has an evidence base, and the evidence points the
+same way.
+
+**Nguni confusion is a documented, repeated failure, not a quirk of one model.** A qualitative
+study of the South African Language Identifier on YouTube comments found the same pattern this
+repository measured: the tool is proficient at identifying Nguni languages but struggles to
+differentiate within the group, and the authors conclude that manual checks are necessary whenever
+other Nguni languages might be present. Separately, a human-in-the-loop evaluation of a generative
+model translating South African medicine leaflets found isiXhosa critical-error rates *rose* by a
+factor of 10.34 between two rounds, and the authors attribute it directly to the model failing to
+reliably distinguish isiXhosa from closely related Nguni languages during translation.
+
+**A confidence gate is the standard pattern in the field.** GlotLID, the low-resource language
+identifier covering 1,665 languages, treats the confidence threshold as its central decision rule:
+below the threshold the input is labelled "undetermined" rather than forced into a known class. Its
+published thresholds are 0.3, 0.5 and 0.7. The camp's 0.60 sits inside that range and is a
+defensible choice.
+
+**Deployment guidance for African languages says the same thing.** Practical guidance for African
+language deployment recommends a confidence threshold below which the system falls back to a
+smaller, safer response rather than confidently answering in the wrong language, and explicitly
+warns against hard-locking the language after the user picks one.
+
+**One finding cuts against a simple answer.** Research on code-switched speech in isiZulu, isiXhosa,
+Sesotho and Setswana found that *adding language identification information did not improve ASR
+performance* on their code-switched data. That does not argue for dropping the gate - it argues
+for measuring the gate on the data that actually matters, in this week's case the participants'
+own recordings, rather than assuming a threshold transfers.
+
+Sources: [SA-LID on YouTube comments (RAIL 2024)](https://aclanthology.org/2024.rail-1.6/), [GlotLID (EMNLP 2023 Findings)](https://aclanthology.org/2023.findings-emnlp.410.pdf), [Multilingual SSL representations for code-switched African speech](https://arxiv.org/html/2311.15077), [Human-in-the-loop evaluation of generative AI for South African health leaflets](https://link.springer.com/article/10.1007/s44163-026-01098-2), [Deployment guidance for African language applications](https://afriplaybook.waraka.org/deployment/multilingual-switching).
+
+---
+
 ## The honest conclusion
 
 The 0.60 threshold is a placeholder, not a solution. It comes from one reference run of eight

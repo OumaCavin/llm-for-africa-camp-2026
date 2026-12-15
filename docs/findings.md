@@ -45,6 +45,53 @@ no `ven_Latn` (Tshivenda) and no `nbl_Latn` (isiNdebele) tokens - confirmed dire
 translation is technically covered, but NLLB is the local baseline that runs on the camp GPU.
 Those two languages therefore need a different translator from the rest of the cascade.
 
+### Why siSwati is the language with no recogniser
+
+This is not a random gap, and the cause is visible in the data rather than in the models.
+
+The DSFSI multilingual fine-tune (dsfsi-anv/za-anv-multilingual-whisper-v3-turbo) names exactly
+seven languages on its card: Setswana, isiZulu, isiXhosa, Sesotho, Xitsonga, isiNdebele and
+Tshivenda. Those seven are exactly the languages in the **Swivuriso** corpus (3,000 hours from the
+African Next Voices project at the University of Pretoria): isiZulu 502.9h, isiXhosa 504.3h,
+Sesotho 503.6h, Setswana 502.2h, Xitsonga 500.1h, Tshivenda 250.9h, isiNdebele 251.9h.
+
+**siSwati was never collected.** So there is no training corpus for it, therefore no fine-tune,
+therefore no recogniser. The coverage matrix is not a survey of what exists on the Hub; it is a
+direct readout of what South African speech data has been gathered. That is the strongest possible
+illustration of the camp's own Day 1 thesis, and it is visible in the numbers rather than asserted.
+
+The same corpus also corroborates the ASR error rates independently. The Swivuriso paper reports
+Whisper-large-v3-turbo fine-tuned on isiZulu at **22.79 percent WER / 5.08 percent CER** with 250
+hours of in-domain training, rising to 31.70 / 7.55 with only 50 hours. The camp's Day 1 reference
+run measured **31.6 percent WER / 7.5 percent CER** for the same model on eight FLEURS clips. The
+two are not the same test set - FLEURS is read speech from different speakers, so it is a harder
+cross-corpus condition than the in-domain Swivuriso evaluation - but a 50-hour in-domain figure
+(31.70 / 7.55) landing on almost exactly the camp's FLEURS number (31.6 / 7.5) is a good
+consistency check on both.
+
+### An independent benchmark for the same problem
+
+The *Voice of a Continent* paper behind Simba-SLID-49 evaluates on SimbaBench, which covers 61
+African languages with standardised test splits. Its Zulu (zul) ASR row on the Lwazi test set
+reads: MMS 70.12 WER / 32.66 CER, SeamlessM4T 107.96 / 84.77, Whisper 164.54 / 106.64,
+Whisper-Turbo 78.11 / 43.35, and the best Simba model 27.63 / 10.87.
+
+Two things follow.
+
+**Stock Whisper is not merely untuned for isiZulu, it is far worse than useless on it** - 164.54
+WER on Zulu, which is above the 100 percent that a system reaches by outputting nothing sensible.
+The DSFSI fine-tune at 31.6 percent WER on FLEURS is doing real work, and the camp's choice to
+fine-tune rather than use stock Whisper is the correct one.
+
+**The same paper's SLID table shows why the language-ID stage needs a gate.** Averaged over 32
+language-dataset pairs, MMS-LID-1024 scores 69.44 macro F1 and Simba-SLID 70.82 - a difference of
+1.4 points. But the per-language spread is large: Simba-SLID reaches 15.86 where MMS-LID scores
+99.55 on Lingala, while on Bemba it drops to 53.15 where MMS-LID scores 26.67, and on Tonga
+(Zambia) 56.47 against 31.48. **Simba-SLID is not uniformly better; it trades high-resource
+accuracy for low-resource accuracy.** That is exactly the profile that makes a gate necessary: the
+model is best where data is scarce and weakest where data is plentiful, so its confidence cannot be
+read as a simple quality score.
+
 ### A correction worth making
 
 The organisers' reference run and this live check differ in exactly one place, and the organisers

@@ -1,0 +1,223 @@
+# LLM for Africa Camp 2026 - Day 1
+
+**AI and Large Language Models in the African Context**
+
+Participant repository for Day 1 (Monday 14 December 2026) of the
+[LLM for Africa Camp 2026](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/):
+*AI Language Model Development, Training and Data Centres for Africa*, hosted by Wits FEBE, ADU,
+AFRISMAT and Ed.Ai-Frica.
+
+The camp builds one project over five days: **a speech-to-speech translator for African
+languages**, isiZulu to English first. Day 1 maps which South African languages that translator
+can serve today, runs the pretrained cascade on isiZulu speech, and finds where and why it fails.
+
+Everything in `data/` was **measured live** against the Hugging Face Hub on
+**15 December 2026**, not copied from the organisers' reference run. Where the two agree, this
+repository says so; where they differ, it says that too.
+
+---
+
+## What is in this repository
+
+| Path | What it is |
+|---|---|
+| `notebooks/Day1_LLMs_in_the_African_Context.ipynb` | The Day 1 lab notebook (organisers' copy, runnable top to bottom in Colab) |
+| `scripts/languages.yaml` | One row per language: the model codes each family would use, and the sign-language row that has no speech path |
+| `scripts/coverage.py` | Asks the Hub a factual question per (language, model) pair and records the answer with its evidence |
+| `scripts/token_tax.py` | Measures how many more tokens isiZulu needs than English for the same sentences |
+| `scripts/data_gap.py` | Counts Wikipedia articles and Vuk'uzenzele sentence pairs per language, live |
+| `scripts/cascade_measurement.py` | Runs the four stages on isiZulu speech and measures each one |
+| `data/` | The measured results, as CSV and JSON |
+| `docs/` | The findings, with sources and the reasoning behind them |
+| `assets/` | The camp poster |
+
+## Reproducing the measurements
+
+```bash
+pip install -r requirements.txt
+
+# Which languages can the cascade serve today? (no GPU, no model downloads)
+python scripts/coverage.py
+
+# How many tokens does isiZulu cost against English? (needs the tokenizers only)
+python scripts/token_tax.py --sentences 300
+
+# How much text exists per language? (Hub metadata only)
+python scripts/data_gap.py
+
+# Run the cascade on real isiZulu speech and measure every stage.
+# The models are large: run one stage per process on a small machine.
+python scripts/cascade_measurement.py --clips 8 --stage lid
+python scripts/cascade_measurement.py --clips 8 --stage asr
+python scripts/cascade_measurement.py --clips 8 --stage mt
+```
+
+---
+
+## The coverage matrix
+
+Checked live on the Hugging Face Hub, 15 December 2026. **yes** means the Hub shows evidence that
+the model supports the language; **no** means it does not; **FULL** means all four stages have at
+least one model.
+
+| Language | SLID-49 | MMS-LID | LID | Whisper | DSFSI | MMS-ASR | ASR | NLLB | MADLAD | AfriNLLB | MT | MMS-TTS | OmniVoice | Sema | TTS | FULL |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **isiZulu** | yes | yes | yes | no | yes | yes | yes | yes | yes | yes | yes | no | yes | yes | yes | **yes** |
+| **English** | yes | yes | yes | yes | no | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | **yes** |
+| **isiXhosa** | yes | yes | yes | no | yes | yes | yes | yes | yes | no | yes | no | yes | yes | yes | **yes** |
+| **Afrikaans** | yes | yes | yes | yes | no | yes | yes | yes | yes | yes | yes | no | yes | yes | yes | **yes** |
+| **Sepedi** | yes | yes | yes | no | no | yes | yes | yes | yes | no | yes | no | yes | yes | yes | **yes** |
+| **Sesotho** | yes | yes | yes | no | yes | no | yes | yes | yes | no | yes | no | no | no | no | no |
+| **Setswana** | yes | yes | yes | no | yes | no | yes | yes | yes | no | yes | no | yes | no | yes | **yes** |
+| **siSwati** | yes | yes | yes | no | no | no | no | yes | yes | no | yes | no | no | no | no | no |
+| **Tshivenda** | yes | yes | yes | no | yes | no | yes | no | yes | no | yes | no | no | no | no | no |
+| **Xitsonga** | yes | yes | yes | no | yes | yes | yes | yes | yes | no | yes | yes | no | no | yes | **yes** |
+| **isiNdebele** | yes | no | yes | no | yes | no | yes | no | yes | no | yes | no | no | no | no | no |
+| **Kiswahili** | yes | yes | yes | yes | no | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | **yes** |
+
+**A full cascade exists for 7 of the 11 spoken official languages**: isiZulu, English, isiXhosa,
+Afrikaans, Sepedi, Setswana and Xitsonga (and for Kiswahili, which is not a South African official
+language). South African Sign Language is the twelfth official language and has no speech path at
+all, so no speech-to-speech translator can serve it.
+
+This matrix reproduces the organisers' reference run of 13 December 2026 **cell for cell**: all 192
+cells identical. See [docs/findings.md](docs/findings.md) for the places where the live check and the
+reference snapshot disagree, and what causes it.
+
+### Where the gaps are
+
+- **Speech synthesis is the bottleneck.** Four languages have no TTS model at all: Sesotho,
+  siSwati, Tshivenda and isiNdebele. OmniVoice's card lists 646 languages and still names none of
+  these four; Sema Afro TTS covers 23 languages and covers only isiZulu, isiXhosa and Afrikaans
+  among the South African ones.
+- **siSwati has no recogniser either.** It is the only spoken official language with neither a
+  DSFSI fine-tune nor an MMS adapter, so it fails at two stages.
+- **NLLB-200 is missing two languages the translator needs.** Its tokenizer has no token for
+  Tshivenda (`ven_Latn`) or isiNdebele (`nbl_Latn`); MADLAD-400 has both.
+- **Stock Whisper has no isiZulu token**, and none for isiXhosa, Sepedi, Sesotho, Setswana,
+  siSwati, Tshivenda, Xitsonga or isiNdebele either. The DSFSI fine-tune exists precisely because
+  of this.
+
+---
+
+## Why it fails
+
+Two root causes, both measured here rather than asserted.
+
+### 1. Sub-word splitting
+
+isiZulu is agglutinative: *ngiyabonga* ("I thank you") is one word, built from *ngi-* "I",
+*-ya-* present tense, *-bong-* "thank" and *-a*. A tokenizer built mostly from English text has
+never seen these parts and chops the word into pieces that mean nothing.
+
+Tokens needed for the same 300 parallel FLEURS sentences, isiZulu against English:
+
+| Tokenizer | isiZulu tokens | English tokens | isiZulu divided by English |
+|---|---|---|---|
+| NLLB-200 | 11,312 | 9,180 | **1.23** |
+| Qwen2.5 (general LLM) | 18,014 | 8,257 | **2.18** |
+| GPT-2 (2019) | 19,532 | 8,111 | **2.41** |
+
+A general LLM pays a **2.2x token tax** on isiZulu. NLLB, which was built with African-language
+text, pays 1.2x. The same word shows it plainly: `zentelaziyehlukahlukakusuka` takes 7 pieces for
+NLLB, 12 for Qwen2.5 and 14 for GPT-2, and only NLLB's pieces are real word parts.
+
+### 2. The data gap
+
+| Language | Wikipedia articles | Vuk'uzenzele pairs with English |
+|---|---|---|
+| isiZulu | 11,561 | 3,780 |
+| English | 6,407,814 | - |
+| isiXhosa | 1,883 | 3,804 |
+| Afrikaans | 112,518 | 3,801 |
+| Sepedi | 8,650 | 3,738 |
+| Sesotho | 1,099 | 3,817 |
+| Setswana | 1,585 | 3,596 |
+| siSwati | 945 | 3,804 |
+| Tshivenda | 840 | 399 |
+| Xitsonga | 785 | 3,748 |
+| isiNdebele | **0 (no Wikipedia edition)** | 297 |
+| Kiswahili | 78,587 | - |
+
+English Wikipedia has **554x** as many articles as isiZulu Wikipedia. isiZulu is the most common
+home language in South Africa (24.4% of the population, Census 2022) and still has 1.2% of
+English's text.
+
+---
+
+## The discussion question
+
+> Should the translator ask the user which language they speak every time, or only when its
+> confidence is below the gate? Who is harmed by each choice?
+
+Both choices have a real cost, and they fall on different people. Asking every time puts a small
+tax on every speaker, including the confident ones: the cost lands on everyone who wants to
+speak, to insure against a model that is right most of the time. Asking only when unsure moves
+the cost onto the speakers the model is unsure about, and those are exactly the speakers whose
+speech falls outside the model's training distribution: older speakers, speakers with a different
+accent, speakers of isiZulu dialects other than the recorded ones, and code-switchers.
+
+Our answer: **ask only when unsure, but make the override cheap and always available**, and treat
+a misidentification as a recoverable event rather than a silent one. A wrong language sends speech
+to the wrong recogniser and the wrong translation direction, and the user never sees the mistake:
+the system simply produces a confident wrong answer. A gate plus an override converts a silent
+failure into a correctable one, and a cheap override (one tap, remembered for the session) costs
+a confident speaker almost nothing.
+
+The deeper point is that the language-ID model is weakest precisely where the stakes are highest.
+Its failure mode is confusion between Nguni languages - isiZulu, isiXhosa, siSwati, isiNdebele -
+which share words and click consonants. The people most likely to be misidentified are the people
+whose language is least represented in the training data. Asking every time does not fix that; it
+only makes the app slower for everyone while leaving the same speakers mis-served behind a
+higher-confidence guess.
+
+The honest conclusion for a builder: the gate threshold is a placeholder, not a solution. The
+real fix is more isiZulu speech from more isiZulu speakers, which is what the camp's own dataset
+on Day 2 is for.
+
+---
+
+## Ethics: the voice data
+
+Day 2 records 12 short isiZulu phrases from every participant for the shared dataset. Voice is
+**special personal information** under South Africa's Protection of Personal Information Act
+(POPIA, Act 4 of 2013): biometric information, and processing it needs specific authorisation.
+The camp's design is consistent with that: recording is voluntary, participants use a code rather
+than a name, the recordings stay in the participant's own Colab session, and they are used to test
+speech recognition, never to build or copy a voice.
+
+Two things a builder should not lose sight of. First, licence travels with the weights: NLLB-200,
+MMS and AfriNLLB are **CC-BY-NC** (fine for a camp, not for a product), MADLAD-400 and Sema Afro
+TTS are Apache-2.0, and OmniVoice's code is Apache-2.0 while its weights are CC-BY-NC because of
+its training data. Second, "it was public" is not the same as "it is mine to train on": a video
+under CC BY still contains voices that are personal information.
+
+---
+
+## Licence and attribution
+
+- The Day 1 notebook in `notebooks/` is the organisers' material, reproduced with attribution to
+  Ali Denewade, Wits Faculty of Engineering and the Built Environment, and the camp hosts.
+- Scripts and measurements in `scripts/` and `data/` are this repository's own work and are
+  released under the MIT licence (see [LICENSE](LICENSE)).
+- Every measured number here was produced by the scripts in this repository against the live
+  Hugging Face Hub on 15 December 2026. Re-running them on another day may show different
+  numbers, which is the point: the Hub moves.
+
+## Sources
+
+- [LLM for Africa Camp 2026 portal, Day 1](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/#/day-1)
+- [UBC-NLP/Simba-SLID-49](https://huggingface.co/UBC-NLP/Simba-SLID-49) - spoken language ID
+- [dsfsi-anv/whisper-large-v3-turbo-anv-zul](https://huggingface.co/dsfsi-anv/whisper-large-v3-turbo-anv-zul) - isiZulu ASR
+- [facebook/nllb-200-distilled-600M](https://huggingface.co/facebook/nllb-200-distilled-600M) - translation
+- [k2-fsa/OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) - speech synthesis
+- [google/fleurs](https://huggingface.co/datasets/google/fleurs) - the parallel test speech
+- [dsfsi/vukuzenzele-sentence-aligned](https://huggingface.co/datasets/dsfsi/vukuzenzele-sentence-aligned) - parallel text
+- [wikimedia/wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia) - the text corpus
+- [Census 2022 (Stats SA), P0301.4](https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf) - home languages
+- [Constitution Eighteenth Amendment Act 3 of 2023](https://www.gov.za/documents/constitutional-amendments/constitution-eighteenth-amendment-act-3-2023-english-sesotho-27) - SASL as an official language
+- [POPIA, Act 4 of 2013](https://www.westerncape.gov.za/education/popia-protection-personal-information-act-2013) - voice as special personal information
+
+## Author
+
+Cavin Otieno ([@OumaCavin](https://github.com/OumaCavin)) - participant, LLM for Africa Camp 2026.

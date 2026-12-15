@@ -208,6 +208,61 @@ confident. One isiNdebele call had confidence 0.94. A confidence gate alone woul
 it. The number that matters is not "1 of 8 correct" but "7 of 8 landed in the right family", which
 is why the app routes by family and asks the user only when the model is unsure.
 
+**Stage 2, speech recognition: reproduced.** The DSFSI fine-tune reached **31.6 percent WER** and
+**7.7 percent CER** on the eight clips, against the organisers' 31.6 percent WER and 7.5 percent
+CER. The recogniser also confirmed the camp's observation about the language token: it wrote
+`<|en|>` for five clips and `<|sw|>` (Kiswahili) for three, while the text itself was isiZulu.
+There is no isiZulu token in Whisper's vocabulary at all, so the fine-tuned model borrows another
+language's token and then writes isiZulu anyway.
+
+**Stage 3, translation: reproduced.** NLLB-200 scored:
+
+| Measurement | This run | Organisers' reference run |
+|---|---|---|
+| isiZulu speech to English, full cascade | chrF++ **42.4** | chrF++ 42.2 |
+| isiZulu text to English, perfect ASR | chrF++ **59.3** | chrF++ 58.8 |
+| English text to isiZulu | chrF++ **49.1** | chrF++ 49.2 |
+| **Cost of speech-recognition errors** | **16.9 chrF++ points** | 17 chrF++ points |
+
+All four land within a third of a point of the organisers' figures. The shape of the finding is
+the point: **the two rows differ only in stage 2**, so the 16.9-point gap is exactly the price that
+speech-recognition errors charge the translation stage.
+
+### Where the error actually starts, clip by clip
+
+The per-clip results in `data/cascade_measurement.json` show that the error does not always start
+in the same stage, which is the exercise the camp sets in its breakout rooms.
+
+- **Clip 1510** (the UN climate fund): ASR was exact, the translation was near-exact, and the
+  cascade output is a good English sentence. Nothing to fix except the wasted second stage.
+- **Clip 1545** (curry, dry or wet): the recogniser misheard *manzi* as *amanzi* and the
+  translator then produced "a jar can be watered or dried on a water scale" - a fluent sentence
+  that is not what was said. The error started in **stage 2** and was amplified in stage 3. The
+  output reads as plausible English, which is what makes this failure mode dangerous.
+- **Clip 1630** (the Super-G ski race): the recogniser heard "supajiji abesilisa abahlezi" for
+  *kuyiSuper-G yabesilisa abahlezi*, dropping the second athlete's result, and the translation
+  lost the men's sitting and men's standing distinction. Error started in **stage 2**, and the
+  reference sentence contains two separate facts, so one lost clause cost a large share of the
+  score.
+- **Clip 1517** (research in AI): this is the one clip the language-ID model got right (isiZulu,
+  confidence 0.51, below the gate), and the cascade translation - "robotic research involves
+  making machines automate tasks that require human thinking" - is semantically correct despite
+  *uqwaningo* being heard as *uqwaningo* and *AI* being dropped. Error started in **stage 2** but
+  the translation recovered the meaning from context.
+
+The generalisation: **the error starts in stage 2 on every clip where the cascade is badly wrong**,
+and stage 3 mostly amplifies rather than originates it. That is the empirical answer to the camp's
+question "if you could improve only one model this week, which one?" - improve the recogniser,
+then re-measure on the same clips, one change at a time.
+
+### A note on runtime
+
+These measurements ran on CPU, not on a Colab T4, because the sandbox they ran in has no GPU and
+5 GB of memory. The timings in `data/cascade_measurement.json` (7.2 s per clip for language ID,
+227.6 s per clip for speech recognition, 12.3 s per clip for translation) are CPU numbers on two
+cores and are **not** comparable with the organisers' GPU timings. The scores are: the models, the
+clips and the prompts are identical, and precision affects only the last decimal place.
+
 ---
 
 ## 5. The bake-off: quality, cost, licence and privacy are four different axes

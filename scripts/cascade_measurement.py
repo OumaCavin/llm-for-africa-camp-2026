@@ -390,11 +390,12 @@ def main(argv: list[str] | None = None) -> int:
 
     # The clip selection is deterministic, so every stage sees the same clips.
     _, meta, pick = fleur_clip_ids("zu_za", "validation", args.clips, args.seed, set(en_ref.index))
-    clip_ids = [int(i) for i in pick]
+    # pick holds DataFrame positions; the FLEURS sentence id is what the results are keyed by.
+    clip_ids = [int(meta.loc[i]["id"]) for i in pick]
     print(f"clip ids: {clip_ids}")
 
     result = {"checked_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M UTC"),
-              "device": device, "clips": args.clips, "seed": args.seed,
+              "device": device, "clips": len(clip_ids), "seed": args.seed,
               "clip_ids": clip_ids,
               "models": {"language_id": LID_ID, "asr": ASR_ID, "translation": MT_ID, "tts": TTS_ID},
               "gate": GATE}

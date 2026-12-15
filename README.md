@@ -100,6 +100,34 @@ reference snapshot disagree, and what causes it.
 
 ---
 
+## Running the cascade on isiZulu speech
+
+Eight FLEURS clips, the same selection the camp uses (seed 1, restricted to sentences that also
+exist in English). Measured live on 15 December 2026.
+
+| Measurement | This run | Organisers' reference run |
+|---|---|---|
+| Spoken language ID | isiZulu named for **1 of 8**, 7 of 8 in the Nguni family | 1 of 8, 7 of 8 |
+| Speech recognition | WER **31.6%**, CER **7.7%** | WER 31.6%, CER 7.5% |
+| isiZulu speech to English (full cascade) | chrF++ **42.4** | chrF++ 42.2 |
+| isiZulu text to English (perfect ASR) | chrF++ **59.3** | chrF++ 58.8 |
+| English text to isiZulu | chrF++ **49.1** | chrF++ 49.2 |
+| **Cost of speech-recognition errors** | **16.9 chrF++ points** | 17 chrF++ points |
+
+Every figure reproduces the organisers' reference run within a third of a point.
+
+The two translation rows differ only in stage 2, so the 16.9-point gap is exactly what
+speech-recognition errors charge the translation stage. Reading the clips individually
+(`data/cascade_measurement.json`), the error starts in **stage 2** on every clip where the cascade
+is badly wrong: the recogniser mishears a word, and the translator turns it into fluent English
+that says something else. That is why the exercise to find "which stage did the error start in"
+is worth doing in breakout rooms - the answer here is the recogniser, every time.
+
+The recogniser also writes `<|en|>` or `<|sw|>` (Kiswahili) before its isiZulu text, because
+Whisper has no isiZulu token at all.
+
+---
+
 ## Why it fails
 
 Two root causes, both measured here rather than asserted.

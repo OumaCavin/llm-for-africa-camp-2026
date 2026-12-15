@@ -1,17 +1,106 @@
 {
-  "checked_utc": "2026-12-15 11:04 UTC",
+  "checked_utc": "2026-12-15 11:45 UTC",
   "device": "cpu",
-  "clips": [],
+  "clips": [
+    {
+      "id": 1545,
+      "asr_heard": "ukhari ungaba amanzi noma wome kuyi ngesikali samanzi",
+      "language_token": "<|en|>",
+      "language_id_guess": "nbl",
+      "language_id_confidence": 0.8779,
+      "below_gate": false,
+      "isiZulu": "Ukhari ungaba “manzi” noma “wome” kuya ngesikali samanzi.",
+      "english_reference": "A curry can be either \"dry\" or \"wet\" depending on the amount of liquid.",
+      "cascade_translation": "a jar can be watered or dried on a water scale"
+    },
+    {
+      "id": 1510,
+      "asr_heard": "inhlangano yezizwe ezihlangene ifuna ukuqedela isikhwama sokusiza amazwe athintwe ukufundumala kwembulunga yonke ukuba abhekane nomathonya",
+      "language_token": "<|sw|>",
+      "language_id_guess": "nbl",
+      "language_id_confidence": 0.7923,
+      "below_gate": false,
+      "isiZulu": "Inhlangano Yezizwe Ezihlangene ifuna ukuqedela isikhwama sokusiza amazwe athintwe ukufudumala kwembulunga yonke ukuba abhekane namathonya.",
+      "english_reference": "The U.N. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts.",
+      "cascade_translation": "the United Nations seeks to complete a fund to help countries affected by global warming to cope with the impacts"
+    },
+    {
+      "id": 1585,
+      "asr_heard": "ngokuhamba kwesikhathi njengoba iqembu elisha liqala ukujwayela indawo yalo entsha liqala ukuya libukeka lingafani neqembu elinye",
+      "language_token": "<|sw|>",
+      "language_id_guess": "nbl",
+      "language_id_confidence": 0.6849,
+      "below_gate": false,
+      "isiZulu": "Ngokuhamba kwesikhathi, njengoba iqembu elisha liqala ukujwayela indawo yalo entsha, liqala ukuya libukeka lingafani neqembu elinye.",
+      "english_reference": "Over time, as the new population begins to adapt to their new environment, they start to look less and less like the other population.",
+      "cascade_translation": "over time as a new group begins to adapt to its new environment it begins to look different from the other group"
+    },
+    {
+      "id": 1538,
+      "asr_heard": "indawo ephakathi kwepoint marian nefermond yenza izimo zokushayela ezinzima kakhulu emgwaqeni omkhulu wasebarfalo britishburg odlula njalo ezindaweni ezinkanabantu zasemahlathini",
+      "language_token": "<|en|>",
+      "language_id_guess": "xho",
+      "language_id_confidence": 0.772,
+      "below_gate": false,
+      "isiZulu": "Indawo ephakathi kwe-Point Marion ne-Fairmont yenza izimo zokushayela ezinzima kakhulu eMgwaqweni omkhulu wase-Buffalo-Pittsburgh, odlula njalo ezindaweni ezingenabantu zasemahlathini.",
+      "english_reference": "The stretch between Point Marion and Fairmont presents the most challenging driving conditions on the Buffalo-Pittsburgh Highway, passing frequently through isolated backwoods terrain.",
+      "cascade_translation": "the area between point marian and fermond creates the most difficult driving conditions on the barfalo britishburg highway that frequently passes through densely populated forest areas"
+    },
+    {
+      "id": 1542,
+      "asr_heard": "umkhulumeli kabush ugoddan jondry ubize isithembiso senyakatho korea ngesinyathelo esiyinhloko emigomweni wokususwa kwezikhali zenuzi okungafakazelwa enhlonhlweni yasekorea",
+      "language_token": "<|en|>",
+      "language_id_guess": "nbl",
+      "language_id_confidence": 0.9397,
+      "below_gate": false,
+      "isiZulu": "Umkhulumeli kaBush uGordon Johndroe ubize isithembiso seNyakatho Korea \"ngesinyathelo esiyinhloko emgomweni wokususwa kwezikhali zenuzi okungafakazelwa enhlonhlweni yaseKorea.\"",
+      "english_reference": "Bush spokesman Gordon Johndroe called North Korea's pledge \"a major step towards the goal of achieving the verifiable denuclearization of the Korean peninsula.\"",
+      "cascade_translation": "kabush spokesman ugoddan jondry called the pledge of north korea a key step towards the goals of nuclear disarmament that can be proved on the korean peninsula"
+    },
+    {
+      "id": 1517,
+      "asr_heard": "uqwaningo lwezamarobhothi luhlanganisa ukwenza imishini yenze ngokuzenzakalekayo imisebenzi edinga ukucabanga komuntu",
+      "language_token": "<|en|>",
+      "language_id_guess": "zul",
+      "language_id_confidence": 0.5135,
+      "below_gate": true,
+      "isiZulu": "Ucwaningo lwezamarobothi luhlanganisa ukwenza imishini yenze ngokuzenzakalekayo imisebenzi edinga ukucabanga komuntu.",
+      "english_reference": "Research in AI involves making machines to automate tasks that require intelligent behavior.",
+      "cascade_translation": "robotic research involves making machines automate tasks that require human thinking"
+    },
+    {
+      "id": 1574,
+      "asr_heard": "ubusika bungaba nzima kakhulu amazinga okushisa ngasadlulele ngale kweqhwa kodwa umoya kanye nomso kwama sekuhlangene kwenza kubantu engaphezu kwalokho isikali sokushisa esikushoyo",
+      "language_token": "<|sw|>",
+      "language_id_guess": "toi",
+      "language_id_confidence": 0.903,
+      "below_gate": false,
+      "isiZulu": "Ubusika bungaba nzima kakhulu: amazing okushisa angase adlulele ngale kweqhwa, kodwa umoya kanye nomswakama sekuhlangene kwenza kubande ngaphezu kwalokho isikali sokushisa esikushoyo.",
+      "english_reference": "The winter can be deceptively chilly: temperatures rarely go below freezing, but the wind and humidity combine to make it feel colder than what the thermometer says.",
+      "cascade_translation": "the winter can be very difficult the temperatures exceed the ice but the wind and the weather combined make people more than the temperature scale we say"
+    },
+    {
+      "id": 1630,
+      "asr_heard": "u ali velasquez wasemexico uqeda endaweni yesi 15 kuyisupajiji abesilisa abahlezi u adam hall wasenew zealand uqeda endaweni yesi 9 kuyisupajiji abesilisa abamile",
+      "language_token": "<|en|>",
+      "language_id_guess": "xho",
+      "language_id_confidence": 0.5991,
+      "below_gate": true,
+      "isiZulu": "U-Arly Velasquez waseMexico uqede endaweni yesishumi nanhlanu kuyiSuper-G yabesilisa abahlezi. UAdam Hall waseNyuzilandi uqede endaweni yesishiyagalolunye kuyiSuper G yabesilisa abamile.",
+      "english_reference": "Arly Velasquez of Mexico finished fifteenth in the men's sitting Super-G. New Zealand's Adam Hall finished ninth in the men's standing Super-G.",
+      "cascade_translation": "ali velasquez of mexico finishes 15th in men's singles adam hall of new zealand finishes 9th in men's singles"
+    }
+  ],
   "seed": 1,
   "clip_ids": [
-    126,
-    78,
-    63,
-    92,
-    189,
-    91,
-    187,
-    216
+    1545,
+    1510,
+    1585,
+    1538,
+    1542,
+    1517,
+    1574,
+    1630
   ],
   "models": {
     "language_id": "UBC-NLP/Simba-SLID-49",
@@ -26,7 +115,32 @@
     "nguni_family": "7/8",
     "below_gate": "2/8"
   },
+  "speech_recognition": {
+    "seconds_per_clip": 227.595,
+    "language_tokens": [
+      "<|en|>",
+      "<|sw|>",
+      "<|sw|>",
+      "<|en|>",
+      "<|en|>",
+      "<|en|>",
+      "<|sw|>",
+      "<|en|>"
+    ]
+  },
+  "translation": {
+    "chrf": {
+      "isiZulu speech -> English (full cascade)": 42.4,
+      "isiZulu text -> English (perfect ASR)": 59.3,
+      "English text -> isiZulu": 49.1
+    },
+    "cost_of_asr_errors_chrf_points": 16.9,
+    "wer": 0.3158,
+    "cer": 0.0772
+  },
   "timing_seconds_per_clip": {
-    "1 spoken language ID": 7.224
+    "1 spoken language ID": 7.224,
+    "2 speech recognition": 227.595,
+    "3 translation": 12.306
   }
 }

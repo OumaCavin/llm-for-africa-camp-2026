@@ -1,0 +1,20 @@
+flowchart TD
+    YT["YouTube video marked CC BY"]
+    subgraph SPACE["Hugging Face Space · CPU basic · 16 GB RAM"]
+        direction TB
+        DL["yt-dlp downloads the video and its captions"]
+        CAP["Captions typed by the uploader, or the isiZulu speech recognition of YouTube"]
+        AUD["ffmpeg: 16 kHz mono, one clip per line"]
+        TR["NLLB-200, 600 M parameters, translates isiZulu → English"]
+        VOICE["MMS-TTS English reads the English aloud"]
+        UI["Gradio table: one row per line, with a player for the sound and for the voice"]
+        APP["app.py wires the pipeline together"]
+    end
+    UPL["Upload files instead<br/>captions and sound that you downloaded yourself"]
+    PRIV[("Private dataset repository<br/>Parquet files + dataset card")]
+    YT --> DL
+    DL --> CAP --> AUD --> TR --> VOICE --> UI
+    APP -.-> DL
+    APP -.-> UI
+    UPL --> UI
+    UI -->|checked rows| PRIV

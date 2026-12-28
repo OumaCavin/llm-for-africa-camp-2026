@@ -1,0 +1,21 @@
+flowchart TD
+    IDS["Wikipedia tokens<br/>train ids and held-out ids"]
+    SCHED["Learning rate<br/>warm-up, then a cosine decay"]
+    BATCH["Sample a batch<br/>block × batch tokens"]
+    FWD["Forward pass<br/>logits and loss"]
+    BACK["Backward pass<br/>gradients"]
+    CLIP["Clip the gradient norm to 1.0"]
+    STEP["AdamW step"]
+    EVAL["Every 100 steps: the held-out loss"]
+    OVER["Training loss down, held-out loss up<br/>= over-fitting, stop early"]
+    SAMPLE["Sample generations from the model"]
+    IDS --> BATCH
+    SCHED --> STEP
+    BATCH --> FWD
+    FWD --> BACK
+    BACK --> CLIP
+    CLIP --> STEP
+    STEP --> BATCH
+    STEP --> EVAL
+    EVAL --> OVER
+    EVAL --> SAMPLE

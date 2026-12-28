@@ -1,0 +1,21 @@
+flowchart LR
+    LINE["One caption line<br/>start_s → end_s"]
+    subgraph ROW["A row in your dataset"]
+        direction TB
+        KEYS["video_id · line · start_s · end_s"]
+        ZU["source_text (isiZulu)<br/>captions_text (the guess of YouTube)"]
+        EN["target_text (your English)<br/>mt_text (the English of NLLB)"]
+        AUD["audio (16 kHz clip)<br/>target_audio (the voice of MMS-TTS)"]
+        META["checked · licence · channel · url · title"]
+    end
+    LINE --> KEYS
+    LINE --> ZU
+    LINE --> EN
+    LINE --> AUD
+    LINE --> META
+    KEYS --> PQ[("Parquet files on the Hub")]
+    ZU --> PQ
+    EN --> PQ
+    AUD --> PQ
+    META --> PQ
+    PQ --> CARD["README.md — the dataset card"]

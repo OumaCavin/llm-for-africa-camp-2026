@@ -1,0 +1,15 @@
+flowchart LR
+    PRE["Pre-trained TinyGPT<br/>written isiZulu from Wikipedia<br/>7 M parameters"]
+    DATA["Your training lines<br/>spoken, code-switched isiZulu"]
+    FULL["Full fine-tuning<br/>every weight updates<br/>fast to adapt, but it can forget"]
+    LORA["LoRA<br/>W frozen, the update B·A learns<br/>2.2 % of the weights"]
+    TEST["Your test lines, bits per character<br/>2.90 before · 2.37 after full · 2.59 after LoRA"]
+    WIKI["Held-out Wikipedia, bits per character<br/>1.69 before · 1.79 after full · 1.87 after LoRA"]
+    PRE --> FULL
+    PRE --> LORA
+    DATA --> FULL
+    DATA --> LORA
+    FULL --> TEST
+    FULL --> WIKI
+    LORA --> TEST
+    LORA --> WIKI

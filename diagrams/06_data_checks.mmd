@@ -1,0 +1,18 @@
+flowchart TD
+    RAW["Raw lines from the collector"]
+    CHECK["Three checks per line"]
+    DUR["Duration<br/>very short: a fragment<br/>very long: two speakers"]
+    RATE["Speaking rate<br/>characters per second"]
+    ENG["English-looking words<br/>isiZulu words end in a vowel<br/>baseline: FLEURS read news"]
+    CLEAN["Clean: drop caption noise such as Music, normalise to NFC,<br/>drop fragments and duplicates"]
+    SPLIT["Split by a hash of the video id and the line number:<br/>about one line in five is held out"]
+    RAW --> CHECK
+    CHECK --> DUR
+    CHECK --> RATE
+    CHECK --> ENG
+    DUR --> CLEAN
+    RATE --> CLEAN
+    ENG --> CLEAN
+    CLEAN --> SPLIT
+    SPLIT --> TRAIN["train"]
+    SPLIT --> TEST["test<br/>never trained on"]

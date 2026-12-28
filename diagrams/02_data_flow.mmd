@@ -1,0 +1,6 @@
+flowchart LR
+    YT["YouTube<br/>an isiZulu video marked Creative Commons (CC BY):<br/>captions + sound"]
+    SPACE["A Hugging Face Space (Gradio app)<br/>1 captions with start and end times (typed by the uploader, or the isiZulu speech recognition of YouTube: check them)<br/>2 sound → 16 kHz mono, a clip per line<br/>3 NLLB-200 translates isiZulu → English<br/>4 MMS-TTS reads the English aloud<br/>5 you listen, fix the text, tick checked"]
+    DS[("Your private dataset<br/>one row per line:<br/>isiZulu · its sound<br/>English · its AI voice<br/>checked · translator<br/>(Parquet on the Hub)")]
+    COLAB["Colab (T4 GPU)<br/>the six stages on your own data:<br/>tokenizers, a tiny GPT,<br/>full vs LoRA, scores,<br/>a dataset card"]
+    YT -->|yt-dlp| SPACE -->|upload| DS -->|load| COLAB

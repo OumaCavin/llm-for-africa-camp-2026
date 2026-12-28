@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph RUNTIME["Runtime path"]
+        direction LR
+        SPEECHIN(["Speech in"])
+        LID["1 Language ID<br/>spoken language ID<br/>confidence gate,<br/>user can override"]
+        ASR["2 ASR<br/>speech to<br/>source-language text"]
+        TRANS(("3 ADU Translator<br/>open-weight LLM via OpenRouter,<br/>or our own model, locally"))
+        TEXTOUT(["Text out"])
+        TTS["4 TTS<br/>text to speech,<br/>our trained voice"]
+        SPEECHOUT(["Speech out"])
+        TEXTIN(["Text in"])
+        SPEECHIN --> LID --> ASR
+        ASR -->|text| TRANS
+        TEXTIN --> TRANS
+        TRANS -->|target language| TEXTOUT --> TTS
+        TTS -->|target language| SPEECHOUT
+    end
+    subgraph LOOP["Data and training loop"]
+        direction LR
+        COLLECTOR["Collector Space<br/>consent, prompts, recordings"]
+        RAW[("Raw dataset<br/>private, on the Hub")]
+        CLEAN["Clean and validate<br/>16 kHz, QC, native-speaker review,<br/>speaker-disjoint splits"]
+        VER[("Versioned dataset")]
+        FT["Fine-tune<br/>on a Colab T4:<br/>ASR adapters, translator, TTS voice"]
+        EVAL["Evaluate<br/>WER and CER, chrF++ and BLEU,<br/>TTS round-trip CER"]
+        REPOS[("Model repos and cards")]
+        COLLECTOR --> RAW
+        RAW --> CLEAN --> VER --> FT --> EVAL --> REPOS
+    end
+    REPOS -.->|trained models replace the pretrained ones| ASR
+    REPOS -.->|trained models replace the pretrained ones| TRANS
+    REPOS -.->|trained models replace the pretrained ones| TTS
+    TEXTIN -.->|typed text skips stages 1 and 2; only text goes to OpenRouter, speech stays local| TRANS

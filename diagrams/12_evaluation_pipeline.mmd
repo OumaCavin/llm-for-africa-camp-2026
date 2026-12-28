@@ -1,0 +1,18 @@
+flowchart TD
+    FIX["Your corrections<br/>the reference"]
+    MT["The machine English of NLLB"]
+    CAP["The captions of YouTube"]
+    CHRF["chrF++ of the translator<br/>over every line, and over the lines you changed"]
+    WERC["WER and CER of the speech recognition of YouTube<br/>over the lines you fixed"]
+    RT["Round trip: isiZulu → English → isiZulu<br/>no reference needed"]
+    LOW["Round-trip chrF++ per line<br/>the lowest lines need a person first"]
+    MACHINE["Machine output: a warning light only,<br/>never training data and never text to read aloud"]
+    HUMAN["Only a person who speaks both languages can say which line is wrong"]
+    MT --> CHRF
+    FIX --> CHRF
+    CAP --> WERC
+    FIX --> WERC
+    FIX --> RT
+    RT --> LOW
+    LOW --> MACHINE
+    MACHINE --> HUMAN

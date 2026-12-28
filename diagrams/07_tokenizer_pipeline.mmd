@@ -1,0 +1,8 @@
+flowchart LR
+    CORPUS["Corpus<br/>your isiZulu lines<br/>+ cleaned isiZulu Wikipedia"]
+    BPE["Train BPE from bytes<br/>NFC normaliser, byte-level pre-tokenizer"]
+    VOCAB["Vocabulary size<br/>2 000 · 8 000 · 16 000"]
+    MEAS["Measure on your own lines<br/>characters per token · fertility"]
+    TAX["Token tax<br/>isiZulu tokens ÷ the same lines in English"]
+    COMP["Characters per token on your lines<br/>GPT-2 (English) 2.67 · Qwen2.5 (multilingual) 2.93<br/>NLLB-200 (the translator of the app) 4.25 · your 8 k tokenizer 3.21"]
+    CORPUS --> BPE --> VOCAB --> MEAS --> TAX --> COMP

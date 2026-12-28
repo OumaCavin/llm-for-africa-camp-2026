@@ -1,0 +1,13 @@
+flowchart LR
+    X["x"]
+    W["W (frozen)<br/>the pre-trained weights<br/>d_out × d_in<br/>never changed"]
+    A["A<br/>r × d_in<br/>learns"]
+    B["B<br/>d_out × r<br/>starts at 0"]
+    SUM(("+"))
+    H["h"]
+    X --> W
+    X --> A
+    A --> B
+    W --> SUM
+    B -->|× α/r| SUM
+    SUM --> H

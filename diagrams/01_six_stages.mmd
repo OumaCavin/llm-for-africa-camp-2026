@@ -1,0 +1,8 @@
+flowchart LR
+    D1["1 · Data<br/>collect, clean, split<br/><br/>Today: the YouTube collector on a Space<br/>→ a private dataset"]
+    D2["2 · Tokenizer<br/>learn sub-word pieces<br/><br/>Today: the token tax on your lines;<br/>train isiZulu tokenizers"]
+    D3["3 · Pre-training<br/>next-token prediction<br/><br/>Today: a 7 M GPT on isiZulu Wikipedia,<br/>with a power meter"]
+    D4["4 · Adaptation<br/>adapt to a new domain<br/><br/>Today: written → spoken isiZulu;<br/>all weights against LoRA"]
+    D5["5 · Evaluation<br/>score held-out data<br/><br/>Today: the machines against your fixes,<br/>and a round trip"]
+    D6["6 · Sharing<br/>licence, card, consent<br/><br/>Today: a dataset card with your numbers,<br/>private by default"]
+    D1 --> D2 --> D3 --> D4 --> D5 --> D6

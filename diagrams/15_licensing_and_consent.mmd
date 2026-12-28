@@ -1,0 +1,18 @@
+flowchart TD
+    VID["A video that you want to use"]
+    Q{"Creative Commons, or written permission?"}
+    NO["Do not use it"]
+    USE["Download and use it<br/>credit the creator (CC BY)"]
+    TERMS["The terms of YouTube still apply:<br/>download only through YouTube, or with permission"]
+    PRIV["Keep the dataset private<br/>until the owner of the video and the speakers agree"]
+    CODE["Never a name:<br/>a translator code instead"]
+    CARD["Dataset card<br/>licence, consent, machine output, your numbers"]
+    SHARE["Share"]
+    VID --> Q
+    Q -->|no| NO
+    Q -->|yes| USE
+    USE --> TERMS
+    TERMS --> PRIV
+    PRIV --> CODE
+    CODE --> CARD
+    CARD --> SHARE

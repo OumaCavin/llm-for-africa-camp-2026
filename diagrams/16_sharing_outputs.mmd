@@ -1,0 +1,22 @@
+flowchart LR
+    NB["The Day 2 notebook run in Colab"]
+    subgraph OUT["What the run produces"]
+        direction TB
+        TOKF["tokenizer.json<br/>your 8 k isiZulu BPE"]
+        MODEL["lora_model.pt<br/>the TinyGPT with the LoRA weights"]
+        CFG["config.json<br/>vocabulary, d, layers, LoRA r and alpha"]
+        CARD["README.md<br/>the dataset card with your numbers"]
+    end
+    LOCAL["Saved in Colab only<br/>by default nothing is uploaded"]
+    DS["Your private dataset repository<br/>the card appended"]
+    MREPO[("Your private model repository<br/>tinygpt-isizulu-day2")]
+    NB --> TOKF
+    NB --> MODEL
+    NB --> CFG
+    NB --> CARD
+    TOKF --> LOCAL
+    MODEL --> LOCAL
+    CFG --> LOCAL
+    CARD --> LOCAL
+    LOCAL -->|only if SHARE is True| DS
+    LOCAL --> MREPO

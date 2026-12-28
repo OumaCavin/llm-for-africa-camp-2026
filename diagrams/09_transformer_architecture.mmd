@@ -1,0 +1,17 @@
+flowchart TD
+    TOK["Token ids from your 8 k isiZulu tokenizer"]
+    EMB["Token embedding + position embedding<br/>d = 256, block = 256"]
+    subgraph BLOCKS["6 transformer blocks"]
+        direction TB
+        LN1["LayerNorm"]
+        QKV["Q, K, V = Linear(d, 3d)"]
+        ATT["Causal self-attention<br/>softmax(QKᵀ / √d_k + M)V"]
+        PROJ["Linear(d, d) → residual add"]
+        LN2["LayerNorm"]
+        MLP["Linear(d, 4d) → GELU → Linear(4d, d) → residual add"]
+    end
+    HEAD["LayerNorm → head<br/>the weights are tied to the token embedding"]
+    LOGITS["Logits over the 8 000-token vocabulary"]
+    LOSS["Cross-entropy loss<br/>the average surprise at each real next token"]
+    TOK --> EMB --> BLOCKS
+    BLOCKS --> HEAD --> LOGITS --> LOSS

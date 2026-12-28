@@ -1,0 +1,13 @@
+flowchart TD
+    START["You want training data"]
+    Q{"Record people speaking?"}
+    POPIA["POPIA: a voice identifies a person<br/>lawful reason, informed consent, no more than needed,<br/>keep it secure, let people see and correct it"]
+    OWN["Own recordings with consent<br/>the voice translation tool<br/>the recordings stay in the account of the speaker"]
+    YT["An openly licensed video<br/>the YouTube collector<br/>the speakers already published their voices under an open licence"]
+    TODAY["Today: the YouTube collector"]
+    START --> Q
+    Q -->|yes| POPIA
+    Q -->|no| YT
+    POPIA --> OWN
+    OWN -.->|open for later, with a consent step of its own| TODAY
+    YT --> TODAY

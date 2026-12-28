@@ -1,0 +1,10 @@
+flowchart LR
+    W["isiZulu Wikipedia, held out<br/>1.69 bits per character"]
+    N["FLEURS isiZulu, read news<br/>1.92 bits per character"]
+    Y["Your test lines, spoken<br/>2.90 bits per character"]
+    GAP["The domain gap<br/>spoken isiZulu is far from what the model read"]
+    CLOSE["Adaptation closes the gap<br/>full fine-tuning 2.37 · LoRA 2.59"]
+    W --> GAP
+    N --> GAP
+    Y --> GAP
+    GAP --> CLOSE

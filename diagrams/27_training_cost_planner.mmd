@@ -1,0 +1,10 @@
+flowchart LR
+    ASSUM["Assumptions you can change<br/>MFU 0.35 · server overhead 1.3 · PUE 1.133<br/>electricity R3.50 per kWh · rental price per GPU-hour"]
+    FL["FLOPs = 6 · N · D"]
+    GH["GPU-hours = 6ND / (peak FLOP/s × MFU × 3600)"]
+    EN["Energy = GPU-hours × P_GPU × overhead × PUE"]
+    OWN["Electricity cost<br/>energy × tariff<br/>if you own the GPUs"]
+    RENT["Rental cost<br/>GPU-hours × rental price<br/>if you rent"]
+    ASSUM --> FL --> GH --> EN
+    EN --> OWN
+    EN --> RENT

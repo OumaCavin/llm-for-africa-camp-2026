@@ -1,0 +1,11 @@
+flowchart TD
+    subgraph WALL["Wall-clock time at MFU 0.35"]
+        direction TB
+        A["Day 2 TinyGPT, 7 M parameters and 16 M tokens<br/>1 × H100: 2 s · 8 × H100: under 1 s · 6 912 × H100: under 1 s"]
+        B["isiZulu 125 M, Chinchilla-optimal<br/>1 × H100: 1.5 h · 8 × H100: 11 min · 6 912 × H100: 1 s"]
+        C["0.5 B multilingual, 10 B tokens<br/>1 × H100: 24 h · 8 × H100: 3 h · 6 912 × H100: 13 s"]
+        D["7 B on 2 T tokens<br/>1 × H100: 8 years · 8 × H100: 351 days · 6 912 × H100: 9.8 h"]
+        E["70 B on 15 T tokens<br/>1 × H100: 577 years · 8 × H100: 72 years · 6 912 × H100: 30 days"]
+    end
+    CONC["A frontier model is a data-centre problem, not a GPU problem: that is tomorrow"]
+    WALL --> CONC

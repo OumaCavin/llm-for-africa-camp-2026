@@ -1,0 +1,18 @@
+flowchart TD
+    subgraph FULL["Full fine-tuning with mixed precision and Adam"]
+        direction TB
+        W16["fp16 weights<br/>2 bytes per parameter"]
+        G16["fp16 gradients<br/>2 bytes"]
+        M32["fp32 master copy of the weights<br/>4 bytes"]
+        ADAM["Adam first and second moments, fp32<br/>4 + 4 bytes"]
+        TOT["16 bytes per parameter<br/>plus activations"]
+        W16 --> TOT
+        G16 --> TOT
+        M32 --> TOT
+        ADAM --> TOT
+    end
+    NEED["A 7 B model needs over 110 GB to fully fine-tune"]
+    LORA["LoRA<br/>freeze the model, train about 1 % extra weights<br/>2.1 bytes per parameter"]
+    QLORA["QLoRA<br/>freeze a 4-bit copy<br/>0.6 bytes per parameter"]
+    FITS["7 B fine-tuning fits on one 16 GB GPU"]
+    TOT --> NEED --> LORA --> QLORA --> FITS

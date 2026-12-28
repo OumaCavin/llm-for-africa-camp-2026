@@ -32,10 +32,30 @@ can be copied straight back into the notebook.
 | `18_session_map.mmd` | The shape of the three-hour session | Day 2 notebook, session plan |
 | `19_translator_architecture.mmd` | The Day 1 translator: the runtime path and the data and training loop | Day 1 notebook, the translator figure |
 
+| `20_gemm.mmd` | Almost all of a transformer is matrix multiplication: Y = X · W and its 2mkn FLOPs | Day 3 slides, lecture 1 |
+| `21_memory_hierarchy.mmd` | The memory hierarchy: HBM/GDDR, on-chip SRAM, registers and tensor cores | Day 3 slides, lecture 1 |
+| `22_roofline.mmd` | The roofline: compute-bound or memory-bound | Day 3 slides, lecture 1 |
+| `23_inference_memory.mmd` | Memory to run a model: weights, KV cache and the four precisions | Day 3 slides, lecture 2 |
+| `24_training_memory.mmd` | Memory to train a model: the sixteen bytes per parameter, LoRA and QLoRA | Day 3 slides, lecture 2 |
+| `25_compute_model.mmd` | Compute to train (6ND) and to generate (2N), Chinchilla and the African multiplier | Day 3 slides, lecture 2 |
+| `26_gpu_access_routes.mmd` | The seven routes to affordable GPUs, and the efficiency that multiplies them | Day 3 slides, lecture 2 |
+| `27_training_cost_planner.mmd` | The training-cost planner, from assumptions to rand | Day 3 slides, lab 3c |
+| `28_what_fits_where.mmd` | What fits where: inference and training memory against the hardware | Day 3 slides, lab 3b |
+| `29_scale_wall_clock.mmd` | How long each run takes on one, eight or 6 912 H100s | Day 3 slides, lab 3c |
+| `30_token_tax_compute_tax.mmd` | The token tax as a compute tax: what an answer costs in each language | Day 3 slides, lab 3c |
+| `31_gpu_benchmark.mmd` | Benchmarking your GPU against the datasheet, and the MFU it reaches | Day 3 slides, lab 3a |
+| `32_quantisation_check.mmd` | The memory calculator against reality, from fp32 to 4-bit | Day 3 slides, lab 3b |
+
 The set covers the whole session: collecting the data (`04`, `05`, `06`, `14`, `15`), the tokenizer
 (`07`, `08`, `17`), pre-training a model (`09`, `10`), adaptation (`03`, `11`, `13`), evaluation
 (`12`) and sharing (`16`), with the six stages (`01`) and the session map (`18`) for the shape of
 the day and the Day 1 translator (`19`) for the project it all serves.
+
+Day 3 has no figures of its own, so its thirteen diagrams redraw the systems the Day 3 slides
+and notes describe: the GEMM that almost all of a transformer is (`20`), the memory hierarchy and
+the roofline (`21`, `22`), the memory and compute arithmetic of a model (`23`, `24`, `25`), the
+routes to affordable GPUs (`26`), the cost planner (`27`), what fits where (`28`), the wall-clock
+times (`29`), the token tax as a compute tax (`30`), and the two labs (`31`, `32`).
 
 All of them are this repository's own work and are released under the MIT licence; the content is
 the organisers' camp material, credited in the main README.

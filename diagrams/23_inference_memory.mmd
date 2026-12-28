@@ -1,0 +1,12 @@
+flowchart TD
+    PARAM["N parameters"]
+    BYTES["b = bytes per parameter<br/>fp32 4 · fp16/bf16 2 · int8 1 · 4-bit ≈ 0.5"]
+    W["Weights<br/>N × b"]
+    KV["KV cache<br/>2 · L · n_kv · d_head · 2 bytes · context · batch<br/>keys and values, every layer"]
+    SUM["Memory ≈ inference<br/>N × b + KV cache, plus about 10 % overhead"]
+    B7["A 7 B model<br/>fp32 28 GB · fp16 14 GB · int8 7 GB · 4-bit ≈ 4 GB"]
+    PARAM --> W
+    BYTES --> W
+    W --> SUM
+    KV --> SUM
+    SUM --> B7

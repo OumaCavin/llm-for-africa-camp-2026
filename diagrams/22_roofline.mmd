@@ -1,0 +1,10 @@
+flowchart TD
+    WORK["A computation<br/>how many FLOPs does it do per byte it reads?"]
+    INT["Intensity I = FLOPs / bytes moved"]
+    ATT["Attainable FLOP/s = min(peak FLOP/s, I × bandwidth)"]
+    Q{"Which limit binds?"}
+    COMPUTE["Compute-bound<br/>many FLOPs per byte<br/>training, big batches"]
+    MEM["Memory-bound<br/>few FLOPs per byte<br/>generating one token at a time"]
+    WORK --> INT --> ATT --> Q
+    Q -->|high intensity| COMPUTE
+    Q -->|low intensity| MEM

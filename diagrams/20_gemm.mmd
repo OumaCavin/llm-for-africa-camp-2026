@@ -1,0 +1,9 @@
+flowchart LR
+    X["X<br/>m × k"]
+    W["W<br/>k × n"]
+    GPU["On the GPU: thousands of multiply-adds in parallel<br/>the tensor cores do whole small matrix blocks per clock cycle,<br/>in reduced precision: 16-bit, 8-bit, now 4-bit"]
+    Y["Y = X · W<br/>m × n"]
+    COST["2 · m · k · n FLOPs<br/>one multiply and one add for each of the k terms<br/>in each of the m × n outputs"]
+    X --> GPU
+    W --> GPU
+    GPU --> Y --> COST

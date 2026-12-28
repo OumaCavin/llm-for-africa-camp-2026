@@ -1,0 +1,8 @@
+flowchart TD
+    TRAIN["To train<br/>C ≈ 6 · N · D FLOPs<br/>N parameters, D training tokens"]
+    GEN["To generate<br/>C ≈ 2 · N FLOPs per token"]
+    CHIN["Chinchilla rule of thumb<br/>a compute-optimal model sees about 20 tokens per parameter: D ≈ 20N<br/>modern small models are trained far beyond that,<br/>because they are cheaper to run afterwards"]
+    TAX["The African multiplier<br/>Day 1's token tax is a compute tax:<br/>if isiZulu needs 2× the tokens for the same meaning,<br/>it needs 2× the FLOPs, time, energy and money,<br/>both to train and to serve"]
+    TRAIN --> CHIN
+    GEN --> TAX
+    CHIN --> TAX

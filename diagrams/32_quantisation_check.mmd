@@ -1,0 +1,11 @@
+flowchart TD
+    CALC["Calculate<br/>parameters × bytes per parameter, plus the KV cache and 10 % overhead"]
+    LOAD["Load Qwen2.5-0.5B for real<br/>fp32 · fp16 · int8 · 4-bit, one at a time"]
+    MEAS["Measure the weights on the GPU<br/>and the peak memory, and time 128 generated tokens"]
+    TABLE["fp32 calculated 2.16 GB, measured 1.98 GB, 196 tokens/s<br/>fp16 1.08 GB, 1.00 GB, 192 tokens/s<br/>int8 0.54 GB, 0.63 GB, 37 tokens/s<br/>4-bit 0.27 GB, 0.47 GB, 134 tokens/s"]
+    F1["Memory falls roughly as calculated,<br/>but small models keep some layers in 16-bit,<br/>so 4-bit is not a full 8× saving"]
+    F2["Fewer bits are not always faster:<br/>for a model this small the de-quantisation<br/>costs more than the memory it saves"]
+    F3["Quantisation pays off for big models,<br/>where it decides whether the model fits at all"]
+    CALC --> LOAD --> MEAS --> TABLE
+    TABLE --> F1 --> F3
+    TABLE --> F2 --> F3

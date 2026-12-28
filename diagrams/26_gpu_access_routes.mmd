@@ -1,0 +1,15 @@
+flowchart TD
+    START["You need GPUs"]
+    subgraph ROUTES["Routes to affordable GPUs"]
+        direction TB
+        COLAB["Google Colab, free or Pro<br/>T4 free with session limits<br/>learning and prototyping"]
+        KAGGLE["Kaggle Notebooks<br/>free GPU hours with a weekly quota<br/>longer experiments and competitions"]
+        SPACES["Hugging Face Spaces and ZeroGPU<br/>shared GPUs for demos"]
+        HPC["National and university HPC<br/>CHPC in Cape Town<br/>thesis-scale training"]
+        CLOUD["Cloud regions in Africa<br/>AWS Cape Town, Azure and Google in Johannesburg<br/>production and POPIA-sensitive data"]
+        CREDIT["Research credits and grants<br/>cloud programmes, Lacuna Fund<br/>funded projects"]
+        SHARED["Shared or cooperative clusters<br/>pooled GPUs between labs or institutions"]
+    end
+    EFF["Efficiency multiplies every route<br/>the smallest model that does the job · quantise for inference<br/>LoRA or QLoRA for adaptation · mixed precision · batched serving"]
+    START --> ROUTES
+    ROUTES --> EFF

@@ -1,0 +1,15 @@
+flowchart LR
+    Q["One 500-word answer<br/>about 650 English tokens,<br/>served on one GPU"]
+    ENG["English<br/>650 tokens · 3.3 s · R7.4 per 1 000 answers"]
+    AFR["Afrikaans<br/>1 090 tokens · 5.5 s · R12.3"]
+    SWA["Kiswahili<br/>1 250 tokens · 6.4 s · R14.2"]
+    ZU["isiZulu<br/>1 410 tokens · 7.2 s · R16.0"]
+    YOR["Yoruba<br/>1 740 tokens · 8.8 s · R19.6"]
+    AMH["Amharic<br/>2 630 tokens · 13.4 s · R29.7"]
+    END["The same answer costs isiZulu speakers more than twice as much,<br/>and Amharic speakers four times as much"]
+    Q --> ENG --> END
+    Q --> AFR --> END
+    Q --> SWA --> END
+    Q --> ZU --> END
+    Q --> YOR --> END
+    Q --> AMH --> END

@@ -1,0 +1,16 @@
+flowchart TD
+    subgraph INF["Inference, 4k context, in GB"]
+        direction LR
+        I05["Qwen2.5-0.5B<br/>fp16 1.1 · int8 0.6 · 4-bit 0.3"]
+        I7["Qwen2.5-7B<br/>fp16 17.0 · int8 8.6 · 4-bit 4.4"]
+        I70["Llama-3.1-70B<br/>fp16 156.8 · int8 79.1 · 4-bit 40.3"]
+    end
+    subgraph TRN["Training, and where it fits"]
+        direction LR
+        T05["0.5 B<br/>full: T4 · LoRA: T4 · QLoRA: T4"]
+        T7["7 B<br/>full: multi-GPU · LoRA: A100/H100 · QLoRA: T4"]
+        T70["70 B<br/>full: multi-GPU · LoRA: multi-GPU · QLoRA: A100/H100"]
+    end
+    NOTE["The same GPU serves the whole ladder:<br/>a free 16 GB T4 takes a 0.5 B model in every precision,<br/>and a 7 B model once it is quantised"]
+    INF --> NOTE
+    TRN --> NOTE

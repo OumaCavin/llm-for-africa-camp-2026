@@ -1,0 +1,14 @@
+flowchart TD
+    SIZES["Five matrix sizes<br/>512 · 1 024 · 2 048 · 4 096 · 8 192"]
+    DT["Every size in fp32, fp16 and bf16<br/>two random n × n matrices, a warm-up, then ten multiplications"]
+    TIME["Time it<br/>the synchronize calls matter: GPU work is asynchronous"]
+    FLOP["Turn the time into throughput<br/>each multiply is 2n³ operations"]
+    TFL["TFLOP/s<br/>trillions of operations per second"]
+    PEAK["Compare with the datasheet peak<br/>fp16 and fp32, dense tensor core"]
+    READ["Read your chart<br/>small matrices cannot keep the GPU busy, so throughput climbs with size;<br/>fp16 is many times faster than fp32, because it runs on the tensor cores;<br/>a T4 reaches roughly 20-40 of its 65 fp16 TFLOP/s"]
+    MFU["MFU = achieved FLOP/s / peak FLOP/s<br/>real training reaches 30-50 % of peak"]
+    BW["Measured memory bandwidth<br/>copy 1 GiB to 1 GiB, ten times"]
+    SIZES --> DT --> TIME --> FLOP --> TFL
+    TFL --> PEAK --> READ
+    PEAK --> MFU
+    BW --> READ

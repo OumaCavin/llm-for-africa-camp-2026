@@ -1,0 +1,8 @@
+flowchart LR
+    HBM["HBM / GDDR<br/>big and slow<br/>16-80+ GB"]
+    SRAM["On-chip SRAM<br/>small and fast<br/>megabytes"]
+    REG["Registers and tensor cores<br/>the fastest and the smallest"]
+    FLASH["Fast kernels such as FlashAttention"]
+    HBM -->|move| SRAM
+    SRAM -->|move| REG
+    FLASH -.->|keep the data on-chip| SRAM

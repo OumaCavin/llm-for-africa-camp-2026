@@ -232,6 +232,21 @@ under CC BY still contains voices that are personal information.
   Hugging Face Hub on 15 December 2026. Re-running them on another day may show different
   numbers, which is the point: the Hub moves.
 
+### Provenance of the camp material
+
+The organisers' files are included byte for byte, so anyone can confirm these copies are the real
+thing by comparing hashes:
+
+| File here | SHA-256 as included here |
+|---|---|
+| `notebooks/Day1_LLMs_in_the_African_Context.ipynb` | `9166347557a2e98f702ead5da5c6cf81df8403e58de62e1cef015032ffd652a7` |
+| `assets/LLM-for-Africa-Camp-2026_Day-1_slides.pdf` | `4215d810f5c555bb833a2a8258ea9e22cadfd80e67fdcf93bd6972628640a6aa` |
+| `assets/poster.png` | `8e78fb73b84471b3febefd03535c289cb4ca4787ad5b599e8ec6b4e7c8786d98` |
+
+The notebook copy also carries the embedded reference snapshot and bake-off results that the Day 1
+lab cells read, and the translator-architecture diagram of the four-stage cascade. That is why it
+is larger than a stripped re-export of the same notebook.
+
 ## Sources
 
 - [LLM for Africa Camp 2026 portal, Day 1](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/#/day-1)

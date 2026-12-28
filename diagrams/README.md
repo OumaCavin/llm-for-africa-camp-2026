@@ -63,6 +63,21 @@ can be copied straight back into the notebook.
 | `47_full_course_toolchain.mmd` | The full course: QGIS, KiCad, FreeCAD, Godot and the applied AI labs | Day 4 slides |
 | `48_day4_session_map.mmd` | The shape of the three-hour session | Day 4 notebook, session plan |
 
+| `49_mms_adapter_architecture.mmd` | MMS: one shared base model and a small adapter per language | Day 5 slides, track A |
+| `50_ctc_decoding.mmd` | CTC: every 20 ms a character or a blank, then collapse | Day 5 slides, track A |
+| `51_error_metrics.mmd` | WER and CER, and why CER is fairer for isiZulu | Day 5 slides, track A |
+| `52_data_sources_and_licences.mmd` | The three data sources and their licences | Day 5 notebook, section 1 |
+| `53_lab_pipeline.mmd` | The lab: the baseline on FLEURS, then your own voice | Day 5 notebook, sections 2 and 3 |
+| `54_adapter_transfer_comparison.mmd` | The surprise: English and isiXhosa adapters on isiZulu speech | Day 5 slides, lab A3 |
+| `55_new_adapter_training.mmd` | Wiping the adapter and training a new one from random weights | Day 5 notebook, section 4 |
+| `56_ours_vs_meta.mmd` | How close the new adapter gets to Meta's own | Day 5 slides, lab A3 |
+| `57_track_b_lora_adaptation.mmd` | Track B: LoRA on Qwen2.5-0.5B, and what it saves | Day 5 slides, track B |
+| `58_track_b_before_after.mmd` | Track B: bits per character before and after LoRA, transfer and forgetting | Day 5 slides, lab B3 |
+| `59_voice_privacy_flow.mmd` | Where your recordings go, and what is shared | Day 5 notebook, section 3 |
+| `60_week_map.mmd` | The week, from the token tax to isiZulu models | Day 5 notebook, wrap-up |
+| `61_day5_session_map.mmd` | The shape of the three-hour session | Day 5 notebook, session plan |
+| `62_where_to_go_next.mmd` | Where to go next after the camp | Day 5 slides |
+
 The set covers the whole session: collecting the data (`04`, `05`, `06`, `14`, `15`), the tokenizer
 (`07`, `08`, `17`), pre-training a model (`09`, `10`), adaptation (`03`, `11`, `13`), evaluation
 (`12`) and sharing (`16`), with the six stages (`01`) and the session map (`18`) for the shape of
@@ -82,6 +97,14 @@ criteria (`40`), the Highveld physics (`41`), the efficiency metrics (`42`), the
 affordability (`43`), the bin-method energy model (`44`), the true cost of a GPU-hour (`45`),
 operating the facility with AI (`46`), the full course toolchain (`47`) and the session map
 (`48`).
+
+Day 5 has no figures either, so its fourteen diagrams draw the finale: the MMS architecture and
+its per-language adapter (`49`), CTC decoding (`50`), WER and CER (`51`), the data sources and
+their licences (`52`), the lab pipeline (`53`), the English and isiXhosa adapters on isiZulu
+speech (`54`), the new adapter trained from random weights (`55`), how close it gets to Meta's
+(`56`), LoRA adaptation for the text track (`57`), the before-and-after bits per character
+(`58`), where your recordings go (`59`), the week (`60`), the session (`61`) and what comes next
+(`62`).
 
 All of them are this repository's own work and are released under the MIT licence; the content is
 the organisers' camp material, credited in the main README.

@@ -1,0 +1,8 @@
+flowchart LR
+    AUDIO["The audio, every 20 ms"]
+    GUESS["The model guesses a character or a blank"]
+    FRAMES["The frame sequence<br/>s s a _ w w u _ b b o o n a"]
+    COLLAPSE["Collapse the repeats, then drop the blanks"]
+    TEXT["sawubona"]
+    NOTE["No language model and no dictionary:<br/>just letters from sound,<br/>which suits a language with transparent spelling like isiZulu"]
+    AUDIO --> GUESS --> FRAMES --> COLLAPSE --> TEXT --> NOTE

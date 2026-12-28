@@ -1,0 +1,9 @@
+flowchart TD
+    SOURCES["The data this lab uses"]
+    subgraph SRC["Three sources"]
+        direction LR
+        MMSM["facebook/mms-1b-all<br/>1 B-parameter recogniser,<br/>1 162 language adapters<br/>CC BY-NC 4.0, non-commercial"]
+        FLEURSD["Google FLEURS isiZulu, dev split<br/>354 read sentences by several speakers<br/>CC BY 4.0"]
+        YOURSD["Your 12 recordings<br/>your own voice, never uploaded anywhere<br/>but this session<br/>yours"]
+    end
+    SOURCES --> SRC

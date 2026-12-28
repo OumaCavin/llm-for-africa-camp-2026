@@ -1,0 +1,10 @@
+flowchart LR
+    subgraph TABLE["The final table, from the reference run"]
+        direction TB
+        E["English adapter, no isiZulu<br/>WER 36.3 % · CER 6.9 % · your voice 7.3 %"]
+        X["isiXhosa adapter, no isiZulu<br/>WER 35.6 % · CER 6.8 % · your voice 7.6 %"]
+        O["Ours: random start + 28 min of isiZulu<br/>WER 33.9 % · CER 6.3 % · your voice 6.7 %"]
+        M["The official MMS isiZulu adapter<br/>WER 32.2 % · CER 5.8 % · your voice 6.4 %"]
+    end
+    CONC["From random weights to within half a point of Meta's adapter,<br/>in a few hundred steps with 28 minutes of read speech.<br/>That is transfer learning: almost everything was already learned<br/>by the big shared model"]
+    TABLE --> CONC

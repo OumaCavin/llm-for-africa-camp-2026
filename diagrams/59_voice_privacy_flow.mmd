@@ -1,0 +1,10 @@
+flowchart LR
+    ZIP["Your zip of recordings<br/>from the Day 2 voice tool"]
+    SESSION["The files go only to your Colab session,<br/>which Google deletes when it ends"]
+    SCORES["Share only the scores in the Zoom chat,<br/>never the audio"]
+    WIPE["Delete the recordings from memory<br/>when you are done"]
+    POPIA["Voice is personal information under POPIA,<br/>and it can identify you"]
+    ZIP --> SESSION
+    SESSION --> SCORES
+    SESSION --> WIPE
+    POPIA --> SESSION

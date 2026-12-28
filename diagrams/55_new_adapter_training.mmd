@@ -1,0 +1,9 @@
+flowchart TD
+    RESET["Wipe the adapter and the output layer<br/>random weights: the model writes gibberish"]
+    KEEP["Keep only the isiZulu alphabet<br/>a list of 75 characters"]
+    FREEZE["Freeze the shared model<br/>965 M parameters stay fixed"]
+    TRAIN["Train only the adapter<br/>2.25 M of 965 M parameters<br/>400 steps of 2 recordings, learning rate 0.001<br/>after a 50-step warm-up, AdamW for the adapter only"]
+    CURVE["The CER on 20 test sentences<br/>step 0: 100 %, gibberish<br/>step 50: 12.0 % · step 100: 8.6 % · step 400: 7.6 %"]
+    MEM["Peak GPU memory 9.8 GiB:<br/>it fits a free T4"]
+    RESET --> KEEP --> FREEZE --> TRAIN --> CURVE
+    TRAIN --> MEM

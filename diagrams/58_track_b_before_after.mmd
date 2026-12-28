@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph BEFORE["Bits per character before LoRA"]
+        direction TB
+        ZU1["isiZulu, FLEURS: 3.55"]
+        XHO1["isiXhosa, FLEURS: 3.66"]
+        SEP1["Sepedi, FLEURS: 3.58"]
+        EN1["English, FLEURS: 1.09"]
+        WIK1["isiZulu Wikipedia: 3.01"]
+    end
+    subgraph AFTER["After LoRA"]
+        direction TB
+        ZU2["isiZulu: 2.13, down 40 %"]
+        XHO2["isiXhosa: 2.77, down 24 %"]
+        SEP2["Sepedi: 3.85, up 7 %"]
+        EN2["English: 1.13, up 4 %"]
+        WIK2["isiZulu Wikipedia: 1.89, down 37 %"]
+    end
+    ZU1 --> ZU2
+    XHO1 --> XHO2
+    SEP1 --> SEP2
+    EN1 --> EN2
+    WIK1 --> WIK2
+    READ["Transfer and forgetting:<br/>isiXhosa improves without seeing a single isiXhosa sentence, which is cross-lingual transfer;<br/>Sepedi is a more distant Sotho-Tswana language and gets a little worse;<br/>English gets slightly worse, which is forgetting."]
+    ZU2 --> READ

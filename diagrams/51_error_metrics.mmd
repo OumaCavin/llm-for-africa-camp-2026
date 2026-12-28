@@ -1,0 +1,12 @@
+flowchart TD
+    REF["The reference text"]
+    HYP["What the recogniser heard"]
+    EDIT["The Levenshtein distance between them<br/>substitutions S, deletions D, insertions I"]
+    WER["WER = (S + D + I) ÷ N<br/>N is the number of reference words"]
+    CER["CER = the same, on characters"]
+    FAIR["isiZulu words are long: they glue many morphemes together,<br/>so one wrong letter makes a whole word wrong.<br/>CER is the fairer measure for agglutinative languages"]
+    REF --> EDIT
+    HYP --> EDIT
+    EDIT --> WER
+    EDIT --> CER
+    WER --> FAIR

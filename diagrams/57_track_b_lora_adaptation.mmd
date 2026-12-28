@@ -1,0 +1,10 @@
+flowchart LR
+    BASE["Qwen2.5-0.5B<br/>503 M parameters, frozen"]
+    ADAPTER["LoRA, rank 16<br/>on every attention and MLP projection<br/>8.8 M trainable weights, 1.75 % of the model"]
+    EQ["W′ = W + BA,<br/>A ∈ R^(r×k), B ∈ R^(d×r), r ≪ min(d, k)"]
+    DATA["isiZulu Wikipedia<br/>1.9 M Qwen tokens, cut into 256-token blocks<br/>7 433 blocks"]
+    TRAIN["400 steps × batch 8 × 256 tokens<br/>about 0.8 M tokens, 5-8 minutes on a T4"]
+    SAVE["Save the adapter<br/>35 MB, against 1.0 GB for the whole model in 16-bit"]
+    BASE --> ADAPTER --> EQ
+    DATA --> TRAIN
+    ADAPTER --> TRAIN --> SAVE

@@ -1,0 +1,9 @@
+flowchart TD
+    LOAD["Load MMS with the isiZulu adapter<br/>a 3.9 GB download, about 1-2 minutes"]
+    SPLIT["FLEURS isiZulu dev, split by sentence<br/>1 in 4 sentences is held out"]
+    BASE["The baseline on the held-out sentences<br/>88 sentences, 24 minutes of audio<br/>WER 32 % · CER 5.8 %"]
+    VOICE["Your own voice<br/>upload the zip from the voice tool,<br/>the newest take of each phrase wins"]
+    MINE["Score your voice<br/>the demo pack: WER 33.1 % · CER 6.4 %"]
+    COMPARE["Compare: the model on its own speakers<br/>and on yours"]
+    LOAD --> SPLIT --> BASE --> COMPARE
+    LOAD --> VOICE --> MINE --> COMPARE

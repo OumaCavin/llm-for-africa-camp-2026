@@ -1,0 +1,7 @@
+flowchart LR
+    PRE["wav2vec 2.0<br/>pre-trained on 500 000 hours of unlabelled audio<br/>in 1 400 languages"]
+    BASE["The shared base model<br/>a 1 B-parameter recogniser"]
+    MMS["Meta's MMS fine-tunes it<br/>to write down speech in 1 162 languages"]
+    ADAPT["One small adapter per language<br/>about 2 M extra weights, 0.2 % of the model,<br/>in each layer, plus a per-language output layer"]
+    SWITCH["Switching language means swapping<br/>a 9 MB adapter, not a 4 GB model"]
+    PRE --> BASE --> MMS --> ADAPT --> SWITCH

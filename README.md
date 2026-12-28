@@ -1,6 +1,6 @@
 # LLM for Africa Camp 2026
 
-**AI and Large Language Models in the African Context** - Day 1 and Day 2
+**AI and Large Language Models in the African Context** - Day 1, Day 2 and Day 3
 
 Participant repository for Day 1 (Monday 14 December 2026) of the
 [LLM for Africa Camp 2026](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/):
@@ -15,10 +15,11 @@ Everything in `data/` was **measured live** against the Hugging Face Hub on
 **15 December 2026**, not copied from the organisers' reference run. Where the two agree, this
 repository says so; where they differ, it says that too.
 
-Day 2 - *Building and training multilingual AI language models* - is in the same repository: the
-organisers' notebook and slide deck, the notebook figures redrawn as **Mermaid** diagrams, and a
-set of **nineteen raw Mermaid files** in `diagrams/` covering the architecture and the system
-design of every stage of the day.
+Day 2 - *Building and training multilingual AI language models* - and Day 3 - *Compute power and
+access to affordable GPU resources* - are in the same repository: the organisers' notebooks and
+slide decks, the notebook figures redrawn as **Mermaid** diagrams, and a set of **thirty-two raw
+Mermaid files** in `diagrams/` covering the architecture and the system design of every stage of
+both days.
 
 ---
 
@@ -28,7 +29,8 @@ design of every stage of the day.
 |---|---|
 | `notebooks/Day1_LLMs_in_the_African_Context.ipynb` | The Day 1 lab notebook (organisers' copy, runnable top to bottom in Colab) |
 | `notebooks/Day2_Building_and_Training_Multilingual_Language_Models.ipynb` | The Day 2 lab notebook, with its three figures redrawn as Mermaid so they render on GitHub |
-| `diagrams/` | Nineteen raw Mermaid files: the architecture and the system design of every stage of Day 2, plus the Day 1 translator |
+| `notebooks/Day3_Compute_Power_and_Affordable_GPUs.ipynb` | The Day 3 lab notebook: inside the GPU, the arithmetic of LLMs, and the training-cost planner |
+| `diagrams/` | Thirty-two raw Mermaid files: the architecture and the system design of every stage of Day 2, the Day 1 translator and the Day 3 compute systems |
 | `scripts/languages.yaml` | One row per language: the model codes each family would use, and the sign-language row that has no speech path |
 | `scripts/coverage.py` | Asks the Hub a factual question per (language, model) pair and records the answer with its evidence |
 | `scripts/token_tax.py` | Measures how many more tokens isiZulu needs than English for the same sentences |
@@ -36,7 +38,7 @@ design of every stage of the day.
 | `scripts/cascade_measurement.py` | Runs the four stages on isiZulu speech and measures each one |
 | `data/` | The measured results, as CSV and JSON |
 | `docs/` | The findings, with sources and the reasoning behind them |
-| `assets/` | The camp poster, the slide decks of Day 1 and Day 2, and the original notebook figures |
+| `assets/` | The camp poster, the slide decks of Day 1, Day 2 and Day 3, and the original notebook figures |
 
 ## Reproducing the measurements
 
@@ -254,9 +256,32 @@ The Day 1 translator - the runtime path of the four models and the data and trai
 
 ---
 
+## Day 3 - Compute power and access to affordable GPU resources
+
+Day 3 (Wednesday 16 December 2026, 15:00-18:00 CAT) prices the compute: what a GPU actually does
+for a transformer, how much memory a model needs to run and to train, and what one training run
+costs in FLOPs, hours, watt-hours and rand. The organisers' notebook and slide deck are in
+`notebooks/` and `assets/`.
+
+The Day 3 notebook carries no figures of its own, so the diagrams here redraw the systems its
+slides and notes describe, in the same raw Mermaid:
+
+- the arithmetic of the hardware: the GEMM that almost all of a transformer is (20), the memory
+  hierarchy (21), and the roofline that decides whether a computation is compute-bound or
+  memory-bound (22);
+- the arithmetic of a model: what inference costs, the weights plus the KV cache (23), what
+  training costs, the sixteen bytes per parameter that Adam and mixed precision need (24), and
+  what compute costs, 6ND to train and 2N to generate (25);
+- the practice: the seven routes to affordable GPUs in Africa (26), the training-cost planner from
+  assumptions to rand (27), what fits on which GPU (28), how long each run takes on one, eight or
+  6 912 H100s (29), the token tax as a compute tax (30), and the two labs: benchmarking the GPU
+  (31) and checking the memory calculator against reality (32).
+
+---
+
 ## Licence and attribution
 
-- The Day 1 and Day 2 notebooks in `notebooks/`, the slide decks and the poster in `assets/` and
+- The Day 1, Day 2 and Day 3 notebooks in `notebooks/`, the slide decks and the poster in `assets/` and
   the notebook figures in `assets/notebook-figures/` are the organisers' material, reproduced with
   attribution to Ali Denewade, Wits Faculty of Engineering and the Built Environment, and the camp
   hosts. The Day 2 notebook differs from the organisers' copy in one respect only: its three
@@ -280,6 +305,8 @@ are replaced by Mermaid diagrams. Anyone can confirm these copies by comparing h
 | `notebooks/Day2_Building_and_Training_Multilingual_Language_Models.ipynb` | `40560d2be9645293418235644dfc02858721ebdfe8974497654ccb408b4bfcce` as published `7342957f9dbae65dd83766c70eb0a2686e6bf30d12c71da4eb5c248fac728c20` |
 | `assets/LLM-for-Africa-Camp-2026_Day-1_slides.pdf` | `4215d810f5c555bb833a2a8258ea9e22cadfd80e67fdcf93bd6972628640a6aa` |
 | `assets/LLM-for-Africa-Camp-2026_Day-2_slides.pdf` | `c70323850525cf3d771077dbde08436bcd22e9d7ab595701a31e239b211ffa10` |
+| `notebooks/Day3_Compute_Power_and_Affordable_GPUs.ipynb` | `f785ccc4dc6418f1732ccf37f98a882cb0d24c55a5fa69ba50a555842ae49310` (as published) |
+| `assets/LLM-for-Africa-Camp-2026_Day-3_slides.pdf` | `f81430c6f92c18ea88ec8fb69d1bb3b0560fa6a2772f2e075151f50a10fde22d` |
 | `assets/poster.png` | `8e78fb73b84471b3febefd03535c289cb4ca4787ad5b599e8ec6b4e7c8786d98` |
 | `assets/notebook-figures/six_stages.png` | `ad81b0affac99f6cd76962b423068762e61ca23c42ba2a48e69747d40590e14b` |
 | `assets/notebook-figures/data_flow.png` | `94b1c1c7558b999fac95943bce2bc6360c6f48115ee25920171d8645ddfa614f` |
@@ -294,6 +321,7 @@ is larger than a stripped re-export of the same notebook.
 
 - [LLM for Africa Camp 2026 portal, Day 1](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/#/day-1)
 - [LLM for Africa Camp 2026 portal, Day 2](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/#/day-2)
+- [LLM for Africa Camp 2026 portal, Day 3](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/#/day-3)
 - [YouTube collector Space](https://huggingface.co/spaces/alidenewade/youtube-isizulu-dataset) - the Day 2 data collector
 - [Voice translation tool Space](https://huggingface.co/spaces/alidenewade/wits-adu-voice-translation-data) - the consented voice collector
 - [UBC-NLP/Simba-SLID-49](https://huggingface.co/UBC-NLP/Simba-SLID-49) - spoken language ID

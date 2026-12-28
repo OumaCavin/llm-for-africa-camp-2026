@@ -27,8 +27,14 @@ Note on third-party material
 This licence covers the scripts in scripts/ and the measurements in data/, which are
 this repository's own work.
 
-The Day 1 notebook in notebooks/ and the slide deck and poster in assets/ are the
-organisers' material, reproduced with attribution to Ali Denewade, the Wits Faculty of
-Engineering and the Built Environment, and the camp hosts (Wits FEBE, ADU, AFRISMAT,
-Ed.Ai-Frica). They are included for the participant's own study and are not covered by
-the MIT licence above. Refer to the source material for its terms of use.
+The Day 1 and Day 2 notebooks in notebooks/, the slide decks, the poster and the
+notebook figures in assets/ are the organisers' material, reproduced with attribution to
+Ali Denewade, the Wits Faculty of Engineering and the Built Environment, and the camp
+hosts (Wits FEBE, ADU, AFRISMAT, Ed.Ai-Frica). They are included for the participant's
+own study and are not covered by the MIT licence above. Refer to the source material for
+its terms of use.
+
+The Mermaid redraws of the notebook figures in diagrams/ and the Mermaid blocks inside the
+Day 2 notebook are this repository's own work and are released under the MIT licence
+above. They restate the organisers' diagrams; the originals travel with them in
+assets/notebook-figures/.

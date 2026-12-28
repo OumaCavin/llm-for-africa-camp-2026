@@ -1,6 +1,6 @@
-# LLM for Africa Camp 2026 - Day 1
+# LLM for Africa Camp 2026
 
-**AI and Large Language Models in the African Context**
+**AI and Large Language Models in the African Context** - Day 1 and Day 2
 
 Participant repository for Day 1 (Monday 14 December 2026) of the
 [LLM for Africa Camp 2026](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/):
@@ -15,6 +15,11 @@ Everything in `data/` was **measured live** against the Hugging Face Hub on
 **15 December 2026**, not copied from the organisers' reference run. Where the two agree, this
 repository says so; where they differ, it says that too.
 
+Day 2 - *Building and training multilingual AI language models* - is in the same repository: the
+organisers' notebook and slide deck, the notebook figures redrawn as **Mermaid** diagrams, and a
+set of **nineteen raw Mermaid files** in `diagrams/` covering the architecture and the system
+design of every stage of the day.
+
 ---
 
 ## What is in this repository
@@ -22,6 +27,8 @@ repository says so; where they differ, it says that too.
 | Path | What it is |
 |---|---|
 | `notebooks/Day1_LLMs_in_the_African_Context.ipynb` | The Day 1 lab notebook (organisers' copy, runnable top to bottom in Colab) |
+| `notebooks/Day2_Building_and_Training_Multilingual_Language_Models.ipynb` | The Day 2 lab notebook, with its three figures redrawn as Mermaid so they render on GitHub |
+| `diagrams/` | Nineteen raw Mermaid files: the architecture and the system design of every stage of Day 2, plus the Day 1 translator |
 | `scripts/languages.yaml` | One row per language: the model codes each family would use, and the sign-language row that has no speech path |
 | `scripts/coverage.py` | Asks the Hub a factual question per (language, model) pair and records the answer with its evidence |
 | `scripts/token_tax.py` | Measures how many more tokens isiZulu needs than English for the same sentences |
@@ -29,7 +36,7 @@ repository says so; where they differ, it says that too.
 | `scripts/cascade_measurement.py` | Runs the four stages on isiZulu speech and measures each one |
 | `data/` | The measured results, as CSV and JSON |
 | `docs/` | The findings, with sources and the reasoning behind them |
-| `assets/` | The camp poster |
+| `assets/` | The camp poster, the slide decks of Day 1 and Day 2, and the original notebook figures |
 
 ## Reproducing the measurements
 
@@ -222,10 +229,40 @@ under CC BY still contains voices that are personal information.
 
 ---
 
+## Day 2 - Building and training multilingual AI language models
+
+Day 2 (Tuesday 15 December 2026, 15:00-18:00 CAT) is the practical day: the six stages of building
+a language model, run end to end on one Creative Commons isiZulu video that you collect yourself. The
+organisers' notebook and slide deck are in `notebooks/` and `assets/`.
+
+This repository's own contribution to Day 2 is the diagram set. The three figures that came with
+the notebook - the six stages, the video-to-dataset flow and LoRA - are redrawn as Mermaid and put
+back into the notebook, so the notebook renders on GitHub instead of showing flat pictures; the
+original PNGs stay in `assets/notebook-figures/`. Each diagram is also a standalone `.mmd` file in
+`diagrams/`, holding raw Mermaid and nothing else, which GitHub renders on its own.
+`diagrams/README.md` lists all nineteen.
+
+They cover the whole session: collecting the data (the collector Space, the dataset row, the three
+checks per line, the choice of collector, the licensing decisions), the tokenizer (the pipeline, the
+BPE merges, why the lesson pays a lower tax than Day 1), pre-training (the TinyGPT, the training
+loop), adaptation (LoRA, full fine-tuning against LoRA, the domain gap in bits per character),
+evaluation (the translator, the speech recognition and the round trip), and sharing (what a run
+produces and where it goes).
+
+The Day 1 translator - the runtime path of the four models and the data and training loop behind it
+- closes the set as `19_translator_architecture.mmd`.
+
+---
+
 ## Licence and attribution
 
-- The Day 1 notebook in `notebooks/` is the organisers' material, reproduced with attribution to
-  Ali Denewade, Wits Faculty of Engineering and the Built Environment, and the camp hosts.
+- The Day 1 and Day 2 notebooks in `notebooks/`, the slide decks and the poster in `assets/` and
+  the notebook figures in `assets/notebook-figures/` are the organisers' material, reproduced with
+  attribution to Ali Denewade, Wits Faculty of Engineering and the Built Environment, and the camp
+  hosts. The Day 2 notebook differs from the organisers' copy in one respect only: its three
+  figures are Mermaid diagrams instead of embedded pictures. Every code cell is untouched.
+- The Mermaid redraws in `diagrams/` and the Mermaid blocks inside the Day 2 notebook are this
+  repository's own work, released under the MIT licence (see [LICENSE](LICENSE)).
 - Scripts and measurements in `scripts/` and `data/` are this repository's own work and are
   released under the MIT licence (see [LICENSE](LICENSE)).
 - Every measured number here was produced by the scripts in this repository against the live
@@ -234,14 +271,20 @@ under CC BY still contains voices that are personal information.
 
 ### Provenance of the camp material
 
-The organisers' files are included byte for byte, so anyone can confirm these copies are the real
-thing by comparing hashes:
+The organisers' files are included byte for byte, except for the Day 2 notebook whose three figures
+are replaced by Mermaid diagrams. Anyone can confirm these copies by comparing hashes:
 
-| File here | SHA-256 as included here |
+| File here | SHA-256 |
 |---|---|
-| `notebooks/Day1_LLMs_in_the_African_Context.ipynb` | `9166347557a2e98f702ead5da5c6cf81df8403e58de62e1cef015032ffd652a7` |
+| `notebooks/Day1_LLMs_in_the_African_Context.ipynb` | `9166347557a2e98f702ead5da5c6cf81df8403e58de62e1cef015032ffd652a7` (as published) |
+| `notebooks/Day2_Building_and_Training_Multilingual_Language_Models.ipynb` | `40560d2be9645293418235644dfc02858721ebdfe8974497654ccb408b4bfcce` as published `7342957f9dbae65dd83766c70eb0a2686e6bf30d12c71da4eb5c248fac728c20` |
 | `assets/LLM-for-Africa-Camp-2026_Day-1_slides.pdf` | `4215d810f5c555bb833a2a8258ea9e22cadfd80e67fdcf93bd6972628640a6aa` |
+| `assets/LLM-for-Africa-Camp-2026_Day-2_slides.pdf` | `c70323850525cf3d771077dbde08436bcd22e9d7ab595701a31e239b211ffa10` |
 | `assets/poster.png` | `8e78fb73b84471b3febefd03535c289cb4ca4787ad5b599e8ec6b4e7c8786d98` |
+| `assets/notebook-figures/six_stages.png` | `ad81b0affac99f6cd76962b423068762e61ca23c42ba2a48e69747d40590e14b` |
+| `assets/notebook-figures/data_flow.png` | `94b1c1c7558b999fac95943bce2bc6360c6f48115ee25920171d8645ddfa614f` |
+| `assets/notebook-figures/lora.png` | `e00f23328359ef9783ddd9cab9558c1d9c46de366c5c8e5e186fa51dd3b9175b` |
+| `assets/notebook-figures/translator-architecture.png` | `68e3f3443112a95ce9365a820c72b4f53793714155be27afed6daac39a5b6c52` |
 
 The notebook copy also carries the embedded reference snapshot and bake-off results that the Day 1
 lab cells read, and the translator-architecture diagram of the four-stage cascade. That is why it
@@ -250,6 +293,9 @@ is larger than a stripped re-export of the same notebook.
 ## Sources
 
 - [LLM for Africa Camp 2026 portal, Day 1](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/#/day-1)
+- [LLM for Africa Camp 2026 portal, Day 2](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/#/day-2)
+- [YouTube collector Space](https://huggingface.co/spaces/alidenewade/youtube-isizulu-dataset) - the Day 2 data collector
+- [Voice translation tool Space](https://huggingface.co/spaces/alidenewade/wits-adu-voice-translation-data) - the consented voice collector
 - [UBC-NLP/Simba-SLID-49](https://huggingface.co/UBC-NLP/Simba-SLID-49) - spoken language ID
 - [dsfsi-anv/whisper-large-v3-turbo-anv-zul](https://huggingface.co/dsfsi-anv/whisper-large-v3-turbo-anv-zul) - isiZulu ASR
 - [facebook/nllb-200-distilled-600M](https://huggingface.co/facebook/nllb-200-distilled-600M) - translation

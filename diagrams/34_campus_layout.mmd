@@ -1,0 +1,13 @@
+flowchart TD
+    SITE["The campus site<br/>one 10 MW AI campus on the Gauteng Highveld,"]
+    subgraph YARDS["The yards on the site"]
+        direction LR
+        PODS["8 pods<br/>1.26 MW IT each"]
+        COOL["Cooling yards<br/>dry coolers, chillers and the cooling water loop"]
+        POWER["Power yards<br/>transformers, altitude-derated generators and the battery"]
+        SOLAR["Solar<br/>3.6 MWp on the campus, 450 kWp per pod"]
+    end
+    PODS -.->|cooling from| COOL
+    PODS -.->|power from| POWER
+    PODS -.->|daytime power from| SOLAR
+    SITE --> PODS

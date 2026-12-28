@@ -1,0 +1,12 @@
+flowchart TD
+    OPS["Operating the facility with AI"]
+    AF["Acoustic fault detection<br/>on pumps and fans"]
+    RL["Safe reinforcement learning<br/>for cooling and battery dispatch"]
+    RB["Deterministic incident runbooks<br/>that never override the hard-wired safety interlocks"]
+    HUM["Most outages worldwide trace back to human error,<br/>so operations matter as much as hardware"]
+    RES["Resilience in South Africa means designing for load-shedding,<br/>not hoping it ends: batteries, generators sized for altitude,<br/>fuel logistics and rehearsed procedures"]
+    OPS --> AF
+    OPS --> RL
+    OPS --> RB
+    OPS --> HUM
+    RES --> OPS

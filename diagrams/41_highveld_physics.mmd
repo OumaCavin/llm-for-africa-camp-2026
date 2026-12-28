@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph SITES["Air density at 25 °C, and the fan power it costs"]
+        direction TB
+        DUR["Durban, sea level<br/>1.184 kg/m³ · 1.00× the fan power"]
+        BLO["Bloemfontein, 1 395 m<br/>1.001 kg/m³ · 1.40×"]
+        JHB["Johannesburg, Pod 01, 1 753 m<br/>0.958 kg/m³ · 1.53×"]
+        NAI["Nairobi, 1 795 m<br/>0.953 kg/m³ · 1.54×"]
+        ADD["Addis Ababa, 2 355 m<br/>0.889 kg/m³ · 1.78×"]
+    end
+    WHY["Volume ∝ 1/ρ and the pressure drop ∝ ρv² ∝ 1/ρ,<br/>so the fan power ∝ 1/ρ²<br/>the air at 1 753 m is about 19 % thinner"]
+    GEN["The cost<br/>diesel generators lose about 15 % of their rating:<br/>3.0 MVA → 2.55 MVA"]
+    GIFT["The gift<br/>the Highveld is cool, with an annual mean around 16 °C,<br/>so most hours need no compressor cooling at all"]
+    SITES --> WHY
+    WHY --> GEN
+    SITES --> GIFT

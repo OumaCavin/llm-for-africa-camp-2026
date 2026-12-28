@@ -1,0 +1,26 @@
+flowchart TD
+    GRID["Two 11 kV feeders from the Eskom grid"]
+    subgraph PATHA["Path A"]
+        direction TB
+        TA["Its own transformer"]
+        GA["Its own generator<br/>derated for altitude: 3.0 MVA → 2.55 MVA"]
+        UA["Its own UPS"]
+    end
+    subgraph PATHB["Path B"]
+        direction TB
+        TB["Its own transformer"]
+        GB["Its own generator"]
+        UB["Its own UPS"]
+    end
+    BESS["BESS, 2 MW and 4 MWh<br/>rides through a two-hour load-shedding block<br/>without starting a generator"]
+    SOLAR["Solar, 450 kWp per pod<br/>trims daytime grid use"]
+    RACK["The pod<br/>either path alone carries the whole pod"]
+    DIESEL["96 hours of diesel<br/>cover a long grid failure"]
+    GRID --> TA
+    GRID --> TB
+    TA --> GA --> UA --> RACK
+    TB --> GB --> UB --> RACK
+    UA -.->|island grid| BESS --> RACK
+    SOLAR --> RACK
+    GA -.-> DIESEL
+    GB -.-> DIESEL

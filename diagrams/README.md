@@ -46,6 +46,23 @@ can be copied straight back into the notebook.
 | `31_gpu_benchmark.mmd` | Benchmarking your GPU against the datasheet, and the MFU it reaches | Day 3 slides, lab 3a |
 | `32_quantisation_check.mmd` | The memory calculator against reality, from fp32 to 4-bit | Day 3 slides, lab 3b |
 
+| `33_rack_to_pod_to_campus.mmd` | Rack to pod to campus: 100 kW per rack, 1.26 MW per pod, 10.08 MW on the campus | Day 4 slides, lecture 1 |
+| `34_campus_layout.mmd` | The campus: eight pods and the cooling, power and solar yards | Day 4 slides, lecture 1 |
+| `35_pod_interior.mmd` | Inside a pod: the racks around a contained hot aisle | Day 4 slides, lecture 1 |
+| `36_hot_aisle_dlc.mmd` | Direct-to-chip liquid: the manifolds, the glycol loop and the heat it carries | Day 4 slides, lecture 1 |
+| `37_cooling_loop.mmd` | Cooling: liquid first, compressors last, and the annual PUE it gives | Day 4 slides, lecture 1 |
+| `38_power_architecture.mmd` | Power designed for load-shedding: two independent paths, BESS, diesel and solar | Day 4 slides, lecture 1 |
+| `39_loadshedding_sequence.mmd` | The ride-through: UPS, then the BESS island, then the generators | Day 4 slides, lab 4c |
+| `40_siting_mcda.mmd` | The QGIS multi-criteria siting and the site it chooses | Day 4 slides, lecture 1 |
+| `41_highveld_physics.mmd` | Highveld physics: thinner air, derated generators, and the free cooling | Day 4 slides, lecture 1 |
+| `42_efficiency_metrics.mmd` | How efficiency is measured: PUE, WUE and CUE, and what PUE hides | Day 4 slides, lecture 2 |
+| `43_affordability_levers.mmd` | The four levers of affordability | Day 4 slides, lecture 2 |
+| `44_energy_model_bin_method.mmd` | The bin-method energy model and its what-ifs | Day 4 slides, lab 4b |
+| `45_gpu_hour_cost.mmd` | The true cost of a GPU-hour, and why utilisation is the biggest lever | Day 4 slides, lab 4c |
+| `46_ai_operations.mmd` | Operating the facility with AI | Day 4 slides, lecture 2 |
+| `47_full_course_toolchain.mmd` | The full course: QGIS, KiCad, FreeCAD, Godot and the applied AI labs | Day 4 slides |
+| `48_day4_session_map.mmd` | The shape of the three-hour session | Day 4 notebook, session plan |
+
 The set covers the whole session: collecting the data (`04`, `05`, `06`, `14`, `15`), the tokenizer
 (`07`, `08`, `17`), pre-training a model (`09`, `10`), adaptation (`03`, `11`, `13`), evaluation
 (`12`) and sharing (`16`), with the six stages (`01`) and the session map (`18`) for the shape of
@@ -56,6 +73,15 @@ and notes describe: the GEMM that almost all of a transformer is (`20`), the mem
 the roofline (`21`, `22`), the memory and compute arithmetic of a model (`23`, `24`, `25`), the
 routes to affordable GPUs (`26`), the cost planner (`27`), what fits where (`28`), the wall-clock
 times (`29`), the token tax as a compute tax (`30`), and the two labs (`31`, `32`).
+
+Day 4's figures are renders of the campus and a siting map, so they stay pictures. Its sixteen
+diagrams draw the systems around them: rack to pod to campus (`33`), the campus and its yards
+(`34`), the inside of a pod (`35`), direct-to-chip liquid cooling (`36`), the cooling chain
+(`37`), the 2N power architecture (`38`), the load-shedding ride-through (`39`), the QGIS siting
+criteria (`40`), the Highveld physics (`41`), the efficiency metrics (`42`), the four levers of
+affordability (`43`), the bin-method energy model (`44`), the true cost of a GPU-hour (`45`),
+operating the facility with AI (`46`), the full course toolchain (`47`) and the session map
+(`48`).
 
 All of them are this repository's own work and are released under the MIT licence; the content is
 the organisers' camp material, credited in the main README.

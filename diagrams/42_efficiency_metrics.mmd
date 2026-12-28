@@ -1,0 +1,9 @@
+flowchart TD
+    PUE["PUE = facility energy ÷ IT energy<br/>1.0 is perfect, and many older facilities run at 1.5-1.8"]
+    WUE["WUE = litres of water per kWh of IT energy"]
+    CUE["CUE = kg of CO₂ per kWh of IT energy"]
+    HIDES["PUE hides two things<br/>the fans inside the servers count as IT,<br/>and an idle GPU still draws power"]
+    UTIL["So utilisation matters as much as PUE"]
+    PUE --> HIDES --> UTIL
+    WUE --> UTIL
+    CUE --> UTIL

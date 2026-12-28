@@ -1,0 +1,10 @@
+flowchart TD
+    COST["The annual cost of one pod<br/>facility CapEx ÷ 20 years + IT CapEx ÷ 4 years<br/>+ other OpEx + energy"]
+    HOURS["The useful GPU-hours<br/>864 GPUs × 8 760 h × utilisation"]
+    PRICE["R per GPU-hour = annual cost ÷ useful GPU-hours"]
+    TABLE["The reference run, one pod of 864 GPUs<br/>85 % utilisation: R51, energy 6 %, GPU depreciation 87 %<br/>60 %: R71 · 30 %: R138<br/>85 % with an older facility, PUE 1.6: R52 · all energy at peak tariff: R55"]
+    LEV["GPU depreciation dominates, so utilisation is the biggest lever:<br/>a cluster used 30 % of the time costs nearly three times as much per useful hour.<br/>Energy is the second lever: PUE, solar, battery tariff-shifting, low-carbon power"]
+    RENT["Compare with Day 3's illustrative H100 rental price of R50 per GPU-hour:<br/>when does owning beat renting?"]
+    COST --> PRICE
+    HOURS --> PRICE
+    PRICE --> TABLE --> LEV --> RENT

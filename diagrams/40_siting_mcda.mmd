@@ -1,0 +1,10 @@
+flowchart TD
+    subgraph CRITERIA["The multi-criteria analysis in QGIS scores Gauteng land on"]
+        direction LR
+        DOL["Dolomite<br/>sinkhole risk, SANS 1936"]
+        SEIS["Mining-induced seismicity"]
+        GRID["Distance to Eskom substations<br/>and to fibre, NAPAfrica"]
+        WATER["Water and flood risk"]
+    end
+    SCORE["The weighted score<br/>the top candidate in the course model is<br/>Linbro Park / Modderfontein:<br/>89.4 out of 100"]
+    CRITERIA --> SCORE

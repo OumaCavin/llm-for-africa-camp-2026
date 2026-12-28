@@ -1,0 +1,6 @@
+flowchart LR
+    T0["Load-shedding starts<br/>both Eskom feeders are lost"]
+    UPS["UPS batteries<br/>they bridge the 2 s it takes the battery<br/>to form an island grid"]
+    BESS["BESS as an island grid<br/>carries 1 511 kW for 2.11 h:<br/>a whole load-shedding block, no diesel"]
+    GEN["Generators<br/>start-to-load in 10 s, with 96 h of diesel on site<br/>cover anything longer"]
+    T0 --> UPS --> BESS --> GEN

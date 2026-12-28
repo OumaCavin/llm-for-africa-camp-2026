@@ -1,0 +1,14 @@
+flowchart TD
+    COLDPLATE["Cold plates in the GPU<br/>the glycol loop runs at 32 → 44 °C"]
+    CDU["CDU and pumps<br/>one CDU carries the whole liquid load"]
+    DRY["Dry coolers, compressor-free<br/>the water is warm enough to reject whenever<br/>the outside air is below about 22 °C"]
+    ADI["Adiabatic trim<br/>evaporative, only on hot afternoons<br/>about 1 440 h a year"]
+    AIR["Fan wall and CRAC<br/>the air side of the pod"]
+    CHILL["Chillers<br/>only the remaining 20 % of air-side heat,<br/>with free cooling below about 18 °C"]
+    RESULT["Annual PUE ≈ 1.133 and almost no water<br/>≈ 0.04 L per kWh of IT energy,<br/>against about 1.8 L/kWh for an evaporative-cooled facility"]
+    COLDPLATE --> CDU --> DRY
+    DRY -.->|above 22 °C| ADI
+    AIR --> CHILL
+    DRY --> RESULT
+    ADI --> RESULT
+    CHILL --> RESULT

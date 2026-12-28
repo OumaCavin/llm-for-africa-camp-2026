@@ -1,0 +1,7 @@
+flowchart TD
+    BINS["The year in 18 bins<br/>hours per 2 K of Johannesburg dry-bulb temperature,<br/>8 760 h in all"]
+    PERBIN["In each bin, the facility's power<br/>pumps, fan wall, dry-cooler fans, the chillers' share<br/>with free cooling below about 18 °C, UPS and transformer losses,<br/>and the adiabatic water above 22 °C"]
+    SUM["Add them up<br/>E_facility = Σ h_b · P_b<br/>PUE = Σ h_b · P_b(IT) ÷ Σ h_b · P_b"]
+    RESULT["The reference run reproduces the design<br/>our model: PUE 1.133 · WUE 0.043 L/kWh · 407 m³/yr · 10 633 MWh/yr<br/>Pod 01 basis of design: 1.133 · 0.043 · 407 · 10 632"]
+    WHATIF["The what-ifs, by annual PUE<br/>UPS in eco mode 1.112 · sea level 1.129 · as designed 1.133 · older chillers 1.142<br/>hotter site 1.153 · half idle 1.180 · air cooling 1.192 · air cooling and hotter 1.259"]
+    BINS --> PERBIN --> SUM --> RESULT --> WHATIF

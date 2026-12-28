@@ -1,0 +1,10 @@
+flowchart LR
+    subgraph POD["One pod · 1.26 MW IT"]
+        direction LR
+        SUPPLY["Cold aisle<br/>the cold supply air and the CDU feeds"]
+        RACKS["12 GPU racks at 100 kW each<br/>+ 2 network racks"]
+        HOT["Contained hot aisle<br/>the air side of the racks<br/>the hot air never reaches the room"]
+        SUPPLY --> RACKS --> HOT
+    end
+    YARD["The pod has its own power yard and its own cooling yard;<br/>the campus shares only the substation and the site"]
+    POD --> YARD

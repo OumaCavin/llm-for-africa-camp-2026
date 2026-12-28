@@ -1,0 +1,7 @@
+flowchart LR
+    GPU["GPU with cold plates<br/>72 accelerators per rack"]
+    MAN["Direct-to-chip liquid manifolds<br/>in the hot aisle, one feed per rack"]
+    LOOP["The glycol loop<br/>32 °C in, 44 °C out<br/>it carries 80 % of the heat"]
+    REST["The remaining 20 % of the heat<br/>leaves through the air side"]
+    GPU --> MAN --> LOOP
+    GPU --> REST

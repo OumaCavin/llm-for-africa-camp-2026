@@ -1,0 +1,10 @@
+flowchart TD
+    LEV["Four levers of affordability"]
+    subgraph LEVERS["The four levers"]
+        direction TB
+        ENERGY["1 · Energy<br/>the biggest running cost, so PUE, the tariff<br/>(time-of-use shifting with the battery) and on-site<br/>or wheeled renewable energy matter most"]
+        UTIL["2 · Utilisation<br/>a GPU idle half the time doubles<br/>the cost of every useful GPU-hour"]
+        DEP["3 · Depreciation mismatch<br/>the building lasts 30-50 years and the power and cooling plant 15-20,<br/>but GPUs last only 3-5 years and cost several times more than the building:<br/>design the shell for many GPU generations"]
+        MOD["4 · Modularity<br/>build one 1.26 MW pod at a time as demand grows,<br/>sharing the substation and the site"]
+    end
+    LEV --> LEVERS

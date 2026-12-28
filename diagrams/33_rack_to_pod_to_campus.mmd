@@ -1,0 +1,5 @@
+flowchart LR
+    RACK["GPU rack<br/>72 accelerators, 21-inch ORv3 rack, dual-corded A/B power<br/>100 kW per rack, while an office server rack is 5-10 kW<br/>80 % of the heat leaves in liquid through cold plates"]
+    POD["Pod<br/>12 GPU racks + 2 network racks around a contained hot aisle,<br/>with its own power and cooling yard<br/>1.26 MW IT · 2N power · design PUE 1.199"]
+    CAMPUS["Campus<br/>8 pods on one site<br/>10.08 MW IT · 96 GPU racks · 6,912 GPUs<br/>32 MWh battery · 3.6 MWp solar"]
+    RACK --> POD --> CAMPUS

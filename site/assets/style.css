@@ -153,7 +153,7 @@ html[data-theme="dark"] .site-nav a.active { color: var(--gold-bright); }
   display: inline-flex; align-items: center; gap: 7px;
   padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line-strong);
   background: var(--surface); color: var(--ink); text-decoration: none;
-  font-weight: 650; font-size: .9rem;
+  font-weight: 650; font-size: .9rem; white-space: nowrap;
   transition: background .15s ease, border-color .15s ease, transform .12s ease, box-shadow .15s ease;
 }
 .btn:hover { border-color: var(--gold); box-shadow: var(--shadow); transform: translateY(-1px); }

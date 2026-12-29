@@ -443,7 +443,6 @@ def main(argv: list[str] | None = None) -> int:
     if lid_result:
         result["language_id"] = {k: v for k, v in lid_result.items() if k != "rows"}
     if asr_result:
-        wer = wer_cer([m for m in [None]] , [None]) if False else None
         result["speech_recognition"] = {"seconds_per_clip": asr_result["seconds_per_clip"],
                                         "language_tokens": [r["language_token"] for r in asr_result["rows"]]}
     if translation_result:

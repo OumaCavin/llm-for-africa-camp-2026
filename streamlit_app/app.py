@@ -98,6 +98,19 @@ def show_diagram(stem: str, height: int = 220) -> None:
     components.html(svg, height=height, scrolling=True)
 
 
+def metric_row(items: list) -> None:
+    """A row of headline numbers, laid out like the static site."""
+    cells = ''.join(
+        '<div style="flex:1 1 190px;min-width:0;background:#ffffff;border:1px solid #e2ded4;'
+        'border-top:3px solid #b8791f;border-radius:12px;padding:12px 14px;">'
+        '<div style="font-family:monospace;font-size:1.45rem;font-weight:700;color:#0b2545;">'
+        + str(value) + '</div>'
+        '<div style="font-size:.78rem;color:#5b6472;line-height:1.4;">' + str(label) + '</div></div>'
+        for value, label in items)
+    st.markdown('<div style="display:flex;gap:12px;flex-wrap:wrap;">' + cells + '</div>',
+                unsafe_allow_html=True)
+
+
 # --------------------------------------------------------------------- header
 
 st.markdown(

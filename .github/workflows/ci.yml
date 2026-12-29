@@ -66,20 +66,13 @@ jobs:
           python-version: '3.11'
 
       - name: Install the app dependencies
-        run: pip install -r streamlit_app/requirements.txt
-
-      - name: Start the app and check that it answers
         run: |
-          streamlit run streamlit_app/app.py --server.headless true --server.port 8501 &
-          for attempt in $(seq 1 40); do
-            if curl -sf http://localhost:8501/_stcore/health > /dev/null; then
-              echo "the app is up"
-              exit 0
-            fi
-            sleep 3
-          done
-          echo "::error::the Streamlit app did not come up"
-          exit 1
+          pip install -r streamlit_app/requirements.txt
+          pip install playwright pyflakes
+          python -m playwright install --with-deps chromium
+
+      - name: Check that the app renders, not just that the server starts
+        run: python scripts/check_streamlit_app.py
 
       - uses: actions/upload-artifact@v4
         with:
@@ -99,3 +92,8 @@ jobs:
 
       - name: English only, no forbidden strings, conventional commit messages
         run: python scripts/check_hygiene.py
+
+      - name: No undefined names in the application or the scripts
+        run: |
+          pip install pyflakes
+          python -m pyflakes streamlit_app/app.py scripts/*.py

@@ -81,6 +81,7 @@ The same application at a phone width:
 | `streamlit_app/` | The Streamlit twin of the same application, with its requirements and its theme |
 | `scripts/build_site.py` | Builds the static site from the measured data: renders every `.mmd` to SVG and bundles the payloads |
 | `scripts/verify_site.py` | The acceptance tests for the site: no console error, no 404, no external request, at both widths |
+| `scripts/check_streamlit_app.py` | The acceptance tests for the Streamlit app: it must render all six tabs in a browser, not merely answer its health endpoint |
 | `scripts/capture_screenshots.py` | Takes the screenshots in `assets/screenshots/` from the built site |
 | `assets/screenshots/` | The screenshots of the working application |
 | `notebooks/Day1_LLMs_in_the_African_Context.ipynb` | The Day 1 lab notebook (organisers' copy, runnable top to bottom in Colab) |

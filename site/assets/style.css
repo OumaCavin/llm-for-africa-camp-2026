@@ -476,6 +476,7 @@ html[data-theme="dark"] .clips .out { color: var(--gold-bright); }
   .field { min-width: 100%; }
   .field input, .field select { min-width: 100%; }
   .toolbar-note { margin-left: 0; width: 100%; }
+  .hide-small { display: none; }
   .bar-row { grid-template-columns: 1fr auto; }
   .bar-label { grid-column: 1 / -1; }
   .diagram-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }

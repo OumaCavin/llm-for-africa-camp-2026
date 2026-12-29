@@ -2,9 +2,9 @@
 
 **AI and Large Language Models in the African Context** - Days 1 to 5
 
-[![Live app](https://img.shields.io/badge/live%20app-Camp%20Explorer-0b2545)](https://6fp6ha31oor6g.space.mcode.io)
-[![GitHub Pages](https://img.shields.io/badge/deployed-GitHub%20Pages-2088FF)](https://oumacavin.github.io/llm-for-africa-camp-2026/)
-[![Streamlit](https://img.shields.io/badge/second%20deployment-Streamlit%20Community%20Cloud-FF4B2B)](streamlit_app/README.md)
+[![Live app](https://img.shields.io/badge/live%20app-Camp%20Explorer-FF4B2B)](https://llm-for-africa.streamlit.app/)
+[![GitHub Pages](https://img.shields.io/badge/static%20site-GitHub%20Pages-2088FF)](https://oumacavin.github.io/llm-for-africa-camp-2026/)
+[![Streamlit](https://img.shields.io/badge/hosted%20on-Streamlit%20Community%20Cloud-FF4B2B)](https://share.streamlit.io)
 [![Mermaid](https://img.shields.io/badge/diagrams-Mermaid%2011.17.2-8A2BE2)](https://mermaid.js.org)
 [![Python](https://img.shields.io/badge/build-Python%203.11-3776AB)](https://www.python.org)
 [![Playwright](https://img.shields.io/badge/tests-Playwright-2EAD33)](https://playwright.dev)
@@ -43,14 +43,19 @@ build time, and none of them is typed in by hand.
 
 | Deployment | Address | Published by |
 |---|---|---|
-| **Static site** | <https://6fp6ha31oor6g.space.mcode.io> | `scripts/build_site.py`, deployed from the built `site/` directory |
-| **GitHub Pages** | <https://oumacavin.github.io/llm-for-africa-camp-2026/> | `.github/workflows/pages.yml`, on every push to `main` |
-| **Streamlit Community Cloud** | the same data, in a Streamlit app | the repository itself; the one-time publish step is in [`streamlit_app/README.md`](streamlit_app/README.md) |
+| **Streamlit app** | <https://llm-for-africa.streamlit.app/> | the repository itself: Streamlit Community Cloud rebuilds it on every push to `main` |
+| **Static site** | <https://oumacavin.github.io/llm-for-africa-camp-2026/> | `.github/workflows/pages.yml`, which builds `site/` and publishes it on every push to `main` |
+
+The Streamlit app is the interactive one: six tabs over the same measured files, with the coverage
+matrix filterable by language, stage and model. Streamlit Community Cloud serves it privately by
+default, so a visitor is asked to sign in with GitHub before the app opens. The static site is the
+same content without that step.
 
 The static site has **no runtime dependency at all**: the diagrams are rendered to SVG at build
 time, the data is bundled into a single JavaScript file, and the page loads with zero requests
 to another origin, from a server or straight off the disk. `scripts/verify_site.py` holds it to
-that bar at a desktop width and a phone width, and the same script runs in CI on every push.
+that bar at a desktop width and a phone width, and the same script runs in CI on every push. The
+Streamlit app reads those same files, so the two deployments cannot drift apart.
 
 ![The Camp Explorer on a desktop](assets/screenshots/camp-explorer-desktop.png)
 

@@ -16,9 +16,9 @@ measured files in `data/`, so the two cannot drift apart.
 
 ## Publishing it on Streamlit Community Cloud
 
-The repository is the source of truth, so this app redeploys itself on every push
-to `main`. Publishing is a one-time step that needs the repository owner's GitHub
-account:
+**It is published: <https://llm-for-africa.streamlit.app/>.** The repository is the source of
+truth, so the app redeploys itself on every push to `main`. Publishing it was a one-time step
+that needed the repository owner's GitHub account:
 
 1. Sign in at <https://share.streamlit.io> with the GitHub account that owns
    `OumaCavin/llm-for-africa-camp-2026`.

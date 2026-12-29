@@ -2983,6 +2983,10 @@ window.CAMP_DATA = {
     "what": "Repository hygiene checks."
    },
    {
+    "script": "check_streamlit_app.py",
+    "what": "Check that the Streamlit app actually runs, not just that the server starts."
+   },
+   {
     "script": "coverage.py",
     "what": "Coverage checker for the LLM for Africa Camp 2026 speech-to-speech translator."
    },

@@ -75,6 +75,11 @@ jobs:
       - name: Check that the app renders, not just that the server starts
         run: python scripts/check_streamlit_app.py
 
+      - name: Check the fallback package set as well
+        run: |
+          pip install --upgrade 'streamlit>=1.45,<2' 'pandas>=2.2.3,<4' 'pyarrow>=17,<27'
+          python scripts/check_streamlit_app.py
+
       - uses: actions/upload-artifact@v4
         with:
           name: camp-explorer-streamlit

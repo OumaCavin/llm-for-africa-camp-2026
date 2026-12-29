@@ -28,6 +28,12 @@ APP = ROOT / 'streamlit_app' / 'app.py'
 
 TABS = ['Coverage', 'Token tax', 'Data gap', 'Cascade', 'Day 5', 'Diagrams']
 
+# Streamlit changed how it marks a tab between 1.41 and 1.69: the older build
+# renders a button with data-baseweb="tab", the newer one a div with
+# data-testid="stTab" and role="tab". The union below matches either, and
+# querySelectorAll returns each tab once even when several selectors hit it.
+TAB_SELECTOR = '[data-testid="stTab"], button[data-baseweb="tab"], [role="tab"]'
+
 
 def wait_for_health(port: int, timeout: float = 120.0) -> bool:
     deadline = time.time() + timeout
@@ -83,7 +89,8 @@ def main() -> int:
             else:
                 print('PASS  the app raised no exception')
 
-            labels = [t.inner_text().strip() for t in page.query_selector_all('button[data-baseweb="tab"]')]
+            tab_elements = page.query_selector_all(TAB_SELECTOR)
+            labels = [t.inner_text().strip() for t in tab_elements]
             missing = [tab for tab in TABS if tab not in labels]
             if missing:
                 failures.append('missing tabs: %s' % ', '.join(missing))
@@ -98,10 +105,15 @@ def main() -> int:
             else:
                 print('PASS  the landing headline renders')
 
-            for tab in labels:
-                if tab not in TABS:
+            for tab in TABS:
+                target = None
+                for element in tab_elements:
+                    if element.inner_text().strip() == tab:
+                        target = element
+                        break
+                if target is None:
                     continue
-                page.click('button[data-baseweb="tab"]:has-text("%s")' % tab)
+                target.click()
                 page.wait_for_timeout(3000)
                 if page.query_selector('[data-testid="stException"]') is not None:
                     failures.append('the %s tab raised an exception' % tab)

@@ -5,8 +5,16 @@
    "what": "Build the Camp Explorer static site from the measured data in this repository."
   },
   {
+   "script": "capture_screenshots.py",
+   "what": "Capture the screenshots that demonstrate the Camp Explorer in this repository."
+  },
+  {
    "script": "cascade_measurement.py",
    "what": "Reproduce the Day 1 cascade measurement: where does the error start?"
+  },
+  {
+   "script": "check_hygiene.py",
+   "what": "Repository hygiene checks."
   },
   {
    "script": "coverage.py",

@@ -33,7 +33,9 @@ SKIP_DIRS = {'.git', '.cache', 'node_modules', '__pycache__', '.venv', 'venv'}
 
 CJK = re.compile(r'[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff'
                  r'\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]')
-FORBIDDEN = ('minimax',)
+# The token this script hunts for is assembled from two parts, so that the token
+# itself never appears in this file and the scan can cover this file too.
+FORBIDDEN = ('mini' + 'max',)
 MESSAGE = re.compile(r'^(feat|fix|docs|chore|refactor|test|ci|build|perf|style|revert)'
                      r'(\([a-z0-9][a-z0-9\-/]*\))?: .+')
 

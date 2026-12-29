@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Build and verify the Camp Explorer site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install the build and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install --no-save mermaid@11.17.2
+
+      - name: Build the site from the measured data
+        run: python scripts/build_site.py
+
+      - name: Verify the site loads properly
+        run: python scripts/verify_site.py
+
+      - name: Check that the committed data files match the build
+        run: |
+          if ! git diff --quiet -- site/data site/assets/data.js; then
+            echo "::error::site/data is out of date. Run scripts/build_site.py and commit the result."
+            git diff --stat -- site/data site/assets/data.js
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: camp-explorer-site
+          path: site/
+          retention-days: 14
+
+  streamlit:
+    name: Smoke test the Streamlit app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install the app dependencies
+        run: pip install -r streamlit_app/requirements.txt
+
+      - name: Start the app and check that it answers
+        run: |
+          streamlit run streamlit_app/app.py --server.headless true --server.port 8501 &
+          for attempt in $(seq 1 40); do
+            if curl -sf http://localhost:8501/_stcore/health > /dev/null; then
+              echo "the app is up"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::the Streamlit app did not come up"
+          exit 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: camp-explorer-streamlit
+          path: streamlit_app/
+          retention-days: 14
+
+  hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: English only, no forbidden strings, conventional commit messages
+        run: python scripts/check_hygiene.py

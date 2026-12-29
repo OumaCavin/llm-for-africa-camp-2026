@@ -2,6 +2,16 @@
 
 **AI and Large Language Models in the African Context** - Days 1 to 5
 
+[![Live app](https://img.shields.io/badge/live%20app-Camp%20Explorer-0b2545)](https://6fp6ha31oor6g.space.mcode.io)
+[![GitHub Pages](https://img.shields.io/badge/deployed-GitHub%20Pages-2088FF)](https://oumacavin.github.io/llm-for-africa-camp-2026/)
+[![Streamlit](https://img.shields.io/badge/second%20deployment-Streamlit%20Community%20Cloud-FF4B2B)](streamlit_app/README.md)
+[![Mermaid](https://img.shields.io/badge/diagrams-Mermaid%2011.17.2-8A2BE2)](https://mermaid.js.org)
+[![Python](https://img.shields.io/badge/build-Python%203.11-3776AB)](https://www.python.org)
+[![Playwright](https://img.shields.io/badge/tests-Playwright-2EAD33)](https://playwright.dev)
+[![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)](https://github.com/OumaCavin/llm-for-africa-camp-2026/actions)
+[![Hugging Face](https://img.shields.io/badge/models-Hugging%20Face-FFD21E)](https://huggingface.co)
+[![MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 Participant repository for Day 1 (Monday 14 December 2026) of the
 [LLM for Africa Camp 2026](https://wits-dc-ai-portal-82558467539.africa-south1.run.app/):
 *AI Language Model Development, Training and Data Centres for Africa*, hosted by Wits FEBE, ADU,
@@ -24,10 +34,50 @@ the whole week.
 
 ---
 
+## The Camp Explorer
+
+The measurements in this repository are also an application. **Camp Explorer** is an explorable
+front door to the coverage matrix, the token tax, the data gap, the cascade on real isiZulu
+speech and the sixty-two diagrams: every number on the page is read from a file in `data/` at
+build time, and none of them is typed in by hand.
+
+| Deployment | Address | Published by |
+|---|---|---|
+| **Static site** | <https://6fp6ha31oor6g.space.mcode.io> | `scripts/build_site.py`, deployed from the built `site/` directory |
+| **GitHub Pages** | <https://oumacavin.github.io/llm-for-africa-camp-2026/> | `.github/workflows/pages.yml`, on every push to `main` |
+| **Streamlit Community Cloud** | the same data, in a Streamlit app | the repository itself; the one-time publish step is in [`streamlit_app/README.md`](streamlit_app/README.md) |
+
+The static site has **no runtime dependency at all**: the diagrams are rendered to SVG at build
+time, the data is bundled into a single JavaScript file, and the page loads with zero requests
+to another origin, from a server or straight off the disk. `scripts/verify_site.py` holds it to
+that bar at a desktop width and a phone width, and the same script runs in CI on every push.
+
+![The Camp Explorer on a desktop](assets/screenshots/camp-explorer-desktop.png)
+
+The coverage matrix, with the evidence behind every cell one click away:
+
+![The coverage matrix](assets/screenshots/camp-explorer-coverage.png)
+
+The sixty-two diagrams, pre-rendered so the page needs no Mermaid at runtime:
+
+![The diagram gallery](assets/screenshots/camp-explorer-diagrams.png)
+
+The same application at a phone width:
+
+![The Camp Explorer on a phone](assets/screenshots/camp-explorer-mobile.png)
+
+---
+
 ## What is in this repository
 
 | Path | What it is |
 |---|---|
+| `site/` | The Camp Explorer static site: the HTML, the stylesheet, the behaviour, the bundled data and the sixty-two pre-rendered diagrams |
+| `streamlit_app/` | The Streamlit twin of the same application, with its requirements and its theme |
+| `scripts/build_site.py` | Builds the static site from the measured data: renders every `.mmd` to SVG and bundles the payloads |
+| `scripts/verify_site.py` | The acceptance tests for the site: no console error, no 404, no external request, at both widths |
+| `scripts/capture_screenshots.py` | Takes the screenshots in `assets/screenshots/` from the built site |
+| `assets/screenshots/` | The screenshots of the working application |
 | `notebooks/Day1_LLMs_in_the_African_Context.ipynb` | The Day 1 lab notebook (organisers' copy, runnable top to bottom in Colab) |
 | `notebooks/Day2_Building_and_Training_Multilingual_Language_Models.ipynb` | The Day 2 lab notebook, with its three figures redrawn as Mermaid so they render on GitHub |
 | `notebooks/Day3_Compute_Power_and_Affordable_GPUs.ipynb` | The Day 3 lab notebook: inside the GPU, the arithmetic of LLMs, and the training-cost planner |

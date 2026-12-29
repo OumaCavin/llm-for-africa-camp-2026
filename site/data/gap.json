@@ -1,0 +1,88 @@
+{
+ "rows": [
+  {
+   "language": "isiZulu",
+   "iso639_1": "zu",
+   "iso639_3": "zul",
+   "wikipedia": 11561,
+   "pairs": 3780
+  },
+  {
+   "language": "English",
+   "iso639_1": "en",
+   "iso639_3": "eng",
+   "wikipedia": 6407814,
+   "pairs": null
+  },
+  {
+   "language": "isiXhosa",
+   "iso639_1": "xh",
+   "iso639_3": "xho",
+   "wikipedia": 1883,
+   "pairs": 3804
+  },
+  {
+   "language": "Afrikaans",
+   "iso639_1": "af",
+   "iso639_3": "afr",
+   "wikipedia": 112518,
+   "pairs": 3801
+  },
+  {
+   "language": "Sepedi",
+   "iso639_1": "",
+   "iso639_3": "nso",
+   "wikipedia": 8650,
+   "pairs": 3738
+  },
+  {
+   "language": "Sesotho",
+   "iso639_1": "st",
+   "iso639_3": "sot",
+   "wikipedia": 1099,
+   "pairs": 3817
+  },
+  {
+   "language": "Setswana",
+   "iso639_1": "tn",
+   "iso639_3": "tsn",
+   "wikipedia": 1585,
+   "pairs": 3596
+  },
+  {
+   "language": "siSwati",
+   "iso639_1": "ss",
+   "iso639_3": "ssw",
+   "wikipedia": 945,
+   "pairs": 3804
+  },
+  {
+   "language": "Tshivenda",
+   "iso639_1": "ve",
+   "iso639_3": "ven",
+   "wikipedia": 840,
+   "pairs": 399
+  },
+  {
+   "language": "Xitsonga",
+   "iso639_1": "ts",
+   "iso639_3": "tso",
+   "wikipedia": 785,
+   "pairs": 3748
+  },
+  {
+   "language": "isiNdebele",
+   "iso639_1": "nr",
+   "iso639_3": "nbl",
+   "wikipedia": 0,
+   "pairs": 297
+  },
+  {
+   "language": "Kiswahili",
+   "iso639_1": "sw",
+   "iso639_3": "swh",
+   "wikipedia": 78587,
+   "pairs": null
+  }
+ ]
+}

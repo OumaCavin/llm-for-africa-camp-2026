@@ -1,0 +1,28 @@
+{
+ "scripts": [
+  {
+   "script": "build_site.py",
+   "what": "Build the Camp Explorer static site from the measured data in this repository."
+  },
+  {
+   "script": "cascade_measurement.py",
+   "what": "Reproduce the Day 1 cascade measurement: where does the error start?"
+  },
+  {
+   "script": "coverage.py",
+   "what": "Coverage checker for the LLM for Africa Camp 2026 speech-to-speech translator."
+  },
+  {
+   "script": "data_gap.py",
+   "what": "Count how much text exists per language, live from the Hugging Face Hub."
+  },
+  {
+   "script": "token_tax.py",
+   "what": "Measure the token tax: how many more tokens isiZulu needs than English for the same sentences."
+  },
+  {
+   "script": "verify_site.py",
+   "what": "Check that the Camp Explorer site loads properly."
+  }
+ ]
+}

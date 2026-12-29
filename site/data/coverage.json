@@ -1,0 +1,2092 @@
+{
+ "columns": [
+  "1 Spoken language ID | Simba-SLID-49",
+  "1 Spoken language ID | MMS-LID-256",
+  "1 Spoken language ID | any",
+  "2 ASR | Whisper (stock)",
+  "2 ASR | DSFSI Whisper",
+  "2 ASR | MMS-1b-all adapter",
+  "2 ASR | any",
+  "3 Translation | NLLB-200",
+  "3 Translation | MADLAD-400",
+  "3 Translation | AfriNLLB",
+  "3 Translation | any",
+  "4 TTS | MMS-TTS",
+  "4 TTS | OmniVoice",
+  "4 TTS | Sema Afro TTS",
+  "4 TTS | any",
+  "Cascade | all 4 stages"
+ ],
+ "stages": [
+  {
+   "stage": "1 Spoken language ID",
+   "model": "Simba-SLID-49"
+  },
+  {
+   "stage": "1 Spoken language ID",
+   "model": "MMS-LID-256"
+  },
+  {
+   "stage": "1 Spoken language ID",
+   "model": "any"
+  },
+  {
+   "stage": "2 ASR",
+   "model": "Whisper (stock)"
+  },
+  {
+   "stage": "2 ASR",
+   "model": "DSFSI Whisper"
+  },
+  {
+   "stage": "2 ASR",
+   "model": "MMS-1b-all adapter"
+  },
+  {
+   "stage": "2 ASR",
+   "model": "any"
+  },
+  {
+   "stage": "3 Translation",
+   "model": "NLLB-200"
+  },
+  {
+   "stage": "3 Translation",
+   "model": "MADLAD-400"
+  },
+  {
+   "stage": "3 Translation",
+   "model": "AfriNLLB"
+  },
+  {
+   "stage": "3 Translation",
+   "model": "any"
+  },
+  {
+   "stage": "4 TTS",
+   "model": "MMS-TTS"
+  },
+  {
+   "stage": "4 TTS",
+   "model": "OmniVoice"
+  },
+  {
+   "stage": "4 TTS",
+   "model": "Sema Afro TTS"
+  },
+  {
+   "stage": "4 TTS",
+   "model": "any"
+  },
+  {
+   "stage": "Cascade",
+   "model": "all 4 stages"
+  }
+ ],
+ "rows": [
+  {
+   "language": "isiZulu",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'zul' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'zul' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "<|zu|> not in lang_to_id",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "dsfsi-anv/whisper-large-v3-turbo-anv-zul exists",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "adapter.zul.safetensors present",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token zul_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists zu",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists zu",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no facebook/mms-tts-zul",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists zu",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists zu",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "English",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'eng' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'eng' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "<|en|> in lang_to_id",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no dsfsi-anv/whisper-large-v3-turbo-anv-eng",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "adapter.eng.safetensors present",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token eng_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists en",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists en",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "facebook/mms-tts-eng exists",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists en",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists en",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "isiXhosa",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'xho' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'xho' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "<|xh|> not in lang_to_id",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "dsfsi-anv/za-anv-multilingual-whisper-v3-turbo card lists xho",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "adapter.xho.safetensors present",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token xho_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists xh",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no facebook/mms-tts-xho",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists xh",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists xh",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "Afrikaans",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'afr' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'afr' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "<|af|> in lang_to_id",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no dsfsi-anv/whisper-large-v3-turbo-anv-afr",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "adapter.afr.safetensors present",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token afr_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists af",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists af",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no facebook/mms-tts-afr",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists af",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists af",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "Sepedi",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'nso' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'nso' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no Whisper language code",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no dsfsi-anv/whisper-large-v3-turbo-anv-nso",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "adapter.nso.safetensors present",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token nso_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists nso",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no facebook/mms-tts-nso",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists nso",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists nso",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "Sesotho",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'sot' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'sot' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no Whisper language code",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "dsfsi-anv/whisper-large-v3-turbo-anv-sot exists",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "adapter.sot.safetensors absent",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token sot_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists st",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no facebook/mms-tts-sot",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": false,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": false,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "Setswana",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'tsn' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'tsn' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no Whisper language code",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "dsfsi-anv/whisper-large-v3-turbo-anv-tsn exists",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "adapter.tsn.safetensors absent",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token tsn_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists tn",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no facebook/mms-tts-tsn",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists tn",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "siSwati",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'ssw' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'ssw' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no Whisper language code",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no dsfsi-anv/whisper-large-v3-turbo-anv-ssw",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "adapter.ssw.safetensors absent",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": false,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token ssw_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists ss",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no facebook/mms-tts-ssw",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": false,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": false,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "Tshivenda",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'ven' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'ven' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no Whisper language code",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "dsfsi-anv/whisper-large-v3-turbo-anv-ven exists",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "adapter.ven.safetensors absent",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "token ven_Latn not in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists ve",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no facebook/mms-tts-ven",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": false,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": false,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "Xitsonga",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'tso' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'tso' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no Whisper language code",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "dsfsi-anv/whisper-large-v3-turbo-anv-tso exists",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "adapter.tso.safetensors present",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token tso_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists ts",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "facebook/mms-tts-tso exists",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "isiNdebele",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'nbl' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "label 'nbl' not in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no Whisper language code",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "dsfsi-anv/za-anv-multilingual-whisper-v3-turbo card lists nbl",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "adapter.nbl.safetensors absent",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "token nbl_Latn not in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists nr",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no facebook/mms-tts-nbl",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "not on the model card",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": false,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": false,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "language": "Kiswahili",
+   "cells": [
+    {
+     "stage": "1 Spoken language ID",
+     "model": "Simba-SLID-49",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'swh' in config.json",
+       "licence": "CC-BY-4.0 on its card; base model CC-BY-NC-SA (check)"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "MMS-LID-256",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "label 'swh' in config.json",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "1 Spoken language ID",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "2 ASR",
+     "model": "Whisper (stock)",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "<|sw|> in lang_to_id",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "DSFSI Whisper",
+     "ok": false,
+     "evidence": [
+      {
+       "result": "·",
+       "evidence": "no dsfsi-anv/whisper-large-v3-turbo-anv-swh",
+       "licence": "MIT; its training data bars voice synthesis (check)"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "MMS-1b-all adapter",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "adapter.swh.safetensors present",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "2 ASR",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "3 Translation",
+     "model": "NLLB-200",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "token swh_Latn in the tokenizer",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "MADLAD-400",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists sw",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "AfriNLLB",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists sw",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "3 Translation",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "4 TTS",
+     "model": "MMS-TTS",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "facebook/mms-tts-swh exists",
+       "licence": "CC-BY-NC-4.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "OmniVoice",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists sw",
+       "licence": "code Apache-2.0, weights CC-BY-NC"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "Sema Afro TTS",
+     "ok": true,
+     "evidence": [
+      {
+       "result": "✓",
+       "evidence": "card lists sw",
+       "licence": "Apache-2.0"
+      }
+     ]
+    },
+    {
+     "stage": "4 TTS",
+     "model": "any",
+     "ok": true,
+     "evidence": []
+    },
+    {
+     "stage": "Cascade",
+     "model": "all 4 stages",
+     "ok": true,
+     "evidence": []
+    }
+   ]
+  }
+ ]
+}

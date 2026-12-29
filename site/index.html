@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp Explorer - LLM for Africa Camp 2026</title>
+<meta name="description" content="An explorable front door to the measurements behind the LLM for Africa Camp 2026: the coverage matrix, the token tax, the data gap, the cascade on real isiZulu speech, and 62 architecture diagrams.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2545'/%3E%3Cpath d='M16 42c8-18 24-18 32 0' stroke='%23d9a441' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="28" height="28"><rect width="64" height="64" rx="14" fill="#0b2545"/><path d="M16 42c8-18 24-18 32 0" stroke="#d9a441" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">Camp Explorer<small>LLM for Africa Camp 2026</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Sections of this page">
+      <a href="#coverage">Coverage</a>
+      <a href="#token">Token tax</a>
+      <a href="#gap">Data gap</a>
+      <a href="#cascade">Cascade</a>
+      <a href="#diagrams">Diagrams</a>
+      <a href="#day5">Day 5</a>
+      <a href="#method">Method</a>
+    </nav>
+    <div class="head-tools">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to the dark theme" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span class="toggle-text">Dark</span>
+      </button>
+      <a class="btn" href="https://github.com/OumaCavin/llm-for-africa-camp-2026">Repository</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Poster theme 5 - the week, measured</p>
+      <h1>What South Africa's languages can actually be served by, and where the cascade breaks.</h1>
+      <p class="lede">
+        Every number on this page was measured live against the Hugging Face Hub on
+        <strong>15 December 2026</strong> by the scripts in this repository, not copied from the
+        organisers' reference run. Where the two agree, the page says so; where they differ, so
+        does the page.
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-value">7 of 11</span>
+          <span class="stat-label">spoken official languages with a full four-stage cascade</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">2.41&times;</span>
+          <span class="stat-label">token tax of a general LLM on isiZulu against the same sentences in English</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">554&times;</span>
+          <span class="stat-label">more English than isiZulu articles on Wikipedia</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">42.4</span>
+          <span class="stat-label">chrF++ of the speech-to-speech cascade, against 59.3 with a perfect transcript</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">31.6%</span>
+          <span class="stat-label">word error rate of the isiZulu recogniser on real FLEURS speech</span>
+        </div>
+      </div>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="#coverage">Open the coverage matrix</a>
+        <a class="btn btn-ghost" href="#diagrams">Browse the 62 diagrams</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="coverage" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Day 1 lab 1a</p>
+        <h2>Coverage across South Africa's spoken languages</h2>
+        <p class="section-lede">
+          A speech-to-speech translator needs four stages in sequence: spoken language identification,
+          speech recognition, translation and speech synthesis. Every cell below was checked against
+          the Hub on the date in the footer; select a cell to read the evidence behind the answer.
+        </p>
+      </header>
+      <div class="toolbar">
+        <label class="field">
+          <span class="field-label">Find a language</span>
+          <input id="coverage-search" type="search" placeholder="isiZulu, English, Xhosa..." autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">Stage</span>
+          <select id="coverage-stage">
+            <option value="all">All four stages</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Model</span>
+          <select id="coverage-model">
+            <option value="all">Every candidate</option>
+          </select>
+        </label>
+        <p class="toolbar-note" id="coverage-count"></p>
+      </div>
+      <div class="table-scroll">
+        <table class="matrix" id="coverage-table">
+          <caption class="sr-only">Which models exist for each stage, per language</caption>
+          <thead id="coverage-head"></thead>
+          <tbody id="coverage-body"></tbody>
+        </table>
+      </div>
+      <p class="note" id="coverage-note"></p>
+    </div>
+  </section>
+
+  <section id="token" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Day 1 lab 1b and Day 2</p>
+        <h2>The token tax, and the sub-word split behind it</h2>
+        <p class="section-lede">
+          isiZulu is agglutinative, and a tokenizer built mostly from English text has never seen the
+          parts it is built from. The same 300 parallel FLEURS sentences cost the general-purpose
+          tokenizers more than twice as much as the same sentences in English.
+        </p>
+      </header>
+      <div class="two-col">
+        <div>
+          <h3 class="sub-head">Tokens for the same 300 sentences</h3>
+          <div id="token-bars" class="bars"></div>
+        </div>
+        <div>
+          <h3 class="sub-head">How the longest word splits</h3>
+          <div id="token-splits" class="splits"></div>
+        </div>
+      </div>
+      <p class="note" id="token-note"></p>
+    </div>
+  </section>
+
+  <section id="gap" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Day 1 lab 1c</p>
+        <h2>Corpus asymmetry across languages</h2>
+        <p class="section-lede">
+          isiZulu is the most common home language in the country and one of the smallest text
+          corpora at the same time. That mismatch is why the camp chose it: the language with the
+          most speakers is where a new dataset changes the most.
+        </p>
+      </header>
+      <div id="gap-bars" class="bars bars-log"></div>
+      <p class="note" id="gap-note"></p>
+    </div>
+  </section>
+
+  <section id="cascade" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Day 1 lab 1b on real speech</p>
+        <h2>Error propagation through the cascade</h2>
+        <p class="section-lede">
+          Eight isiZulu clips from FLEURS validation, pushed through all four stages on a CPU. The
+          two translation rows differ only in whether the transcript came from the recogniser or
+          from the recording itself, so the gap between them is exactly what speech-recognition
+          errors charge the translation stage.
+        </p>
+      </header>
+      <div class="two-col">
+        <div>
+          <h3 class="sub-head">chrF++ against English</h3>
+          <div id="cascade-bars" class="bars"></div>
+        </div>
+        <div>
+          <h3 class="sub-head">Language identification on the same clips</h3>
+          <div id="cascade-lid" class="kv"></div>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="clips" id="cascade-table">
+          <caption class="sr-only">Every clip, what the recogniser heard, what the cascade produced, and the English reference</caption>
+          <thead>
+            <tr><th scope="col">Clip</th><th scope="col">What was said</th><th scope="col">What the recogniser heard</th><th scope="col">What the translator produced</th><th scope="col">The English reference</th></tr>
+          </thead>
+          <tbody id="cascade-body"></tbody>
+        </table>
+      </div>
+      <p class="note" id="cascade-note"></p>
+    </div>
+  </section>
+
+  <section id="diagrams" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">62 raw Mermaid files, rendered as pictures</p>
+        <h2>Architecture and system design across the week</h2>
+        <p class="section-lede">
+          Every diagram in this repository is a raw Mermaid file: the diagram type on the first line
+          and nothing else, so GitHub renders it on its own. These are the same drawings, rendered
+          ahead of time so this page loads without a single external request.
+        </p>
+      </header>
+      <div class="toolbar">
+        <label class="field">
+          <span class="field-label">Find a diagram</span>
+          <input id="diagram-search" type="search" placeholder="LoRA, roofline, campus, adapter..." autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">Group</span>
+          <select id="diagram-group">
+            <option value="all">Every group</option>
+          </select>
+        </label>
+        <p class="toolbar-note" id="diagram-count"></p>
+      </div>
+      <div id="diagram-grid" class="diagram-grid"></div>
+    </div>
+  </section>
+
+  <section id="day5" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Day 5, the organisers' reference run</p>
+        <h2>Speech recognition on isiZulu, and an adapter from scratch</h2>
+        <p class="section-lede">
+          These are the organisers' reference-run numbers from the Day 5 slides, not measurements
+          from this repository: the official isiZulu adapter, the surprise that an English adapter
+          also writes isiZulu, and the new adapter trained from random weights.
+        </p>
+      </header>
+      <div class="two-col">
+        <div>
+          <h3 class="sub-head">Adapters on isiZulu speech</h3>
+          <div id="day5-adapters" class="bars"></div>
+        </div>
+        <div>
+          <h3 class="sub-head">Track B, bits per character before and after LoRA</h3>
+          <div id="day5-lora" class="bars"></div>
+        </div>
+      </div>
+      <p class="note" id="day5-note"></p>
+    </div>
+  </section>
+
+  <section id="method" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Method and provenance</p>
+        <h2>How every number on this page was produced</h2>
+      </header>
+      <div class="two-col">
+        <div>
+          <h3 class="sub-head">The scripts that produced them</h3>
+          <ul class="plain-list" id="method-scripts"></ul>
+        </div>
+        <div>
+          <h3 class="sub-head">Licences and attribution</h3>
+          <p class="note">
+            The camp material in <code>notebooks/</code> and <code>assets/</code> is the organisers'
+            work, reproduced with attribution to Ali Denewade, Wits FEBE, ADU, AFRISMAT and
+            Ed.Ai-Frica. The scripts, the measurements and the diagrams are this repository's own
+            work under the MIT licence.
+          </p>
+          <p class="note" id="method-stamp"></p>
+        </div>
+      </div>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/OumaCavin/llm-for-africa-camp-2026">Open the repository</a>
+        <a class="btn btn-ghost" href="#top">Back to the top</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>Built by Cavin Otieno for the LLM for Africa Camp 2026, Wits FEBE, ADU, AFRISMAT and Ed.Ai-Frica.</p>
+    <p id="foot-stamp"></p>
+  </div>
+</footer>
+
+<dialog id="panel" class="panel" aria-label="Evidence">
+  <div class="panel-head">
+    <h2 id="panel-title">Evidence</h2>
+    <button id="panel-close" class="icon-btn" type="button" aria-label="Close">Close</button>
+  </div>
+  <div id="panel-body" class="panel-body"></div>
+</dialog>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

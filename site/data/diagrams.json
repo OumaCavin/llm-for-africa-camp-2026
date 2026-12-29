@@ -1,0 +1,438 @@
+{
+ "entries": [
+  {
+   "file": "01_six_stages.svg",
+   "source": "01_six_stages.mmd",
+   "title": "The six stages of building a language model, and where the practical runs each one",
+   "origin": "Day 2 notebook, the figure above the stage table",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "02_data_flow.svg",
+   "source": "02_data_flow.mmd",
+   "title": "From an openly licensed YouTube video to your private dataset and into Colab",
+   "origin": "Day 2 notebook, the figure after the two collectors",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "03_lora.svg",
+   "source": "03_lora.mmd",
+   "title": "LoRA: a frozen weight matrix plus a trainable low-rank update",
+   "origin": "Day 2 notebook, the figure in the adaptation section",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "04_hf_space_architecture.svg",
+   "source": "04_hf_space_architecture.mmd",
+   "title": "The collector Space: download, captions, sound, translation, voice, upload",
+   "origin": "Day 2 slides, Practical 1",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "05_dataset_row.svg",
+   "source": "05_dataset_row.mmd",
+   "title": "What one row of the dataset holds",
+   "origin": "Day 2 notebook, section 1",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "06_data_checks.svg",
+   "source": "06_data_checks.mmd",
+   "title": "The three checks per line, the clean-up and the train/test split",
+   "origin": "Day 2 notebook, section 1",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "07_tokenizer_pipeline.svg",
+   "source": "07_tokenizer_pipeline.mmd",
+   "title": "From the corpus to a trained BPE tokenizer and the token tax",
+   "origin": "Day 2 notebook, section 2",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "08_bpe_merges.svg",
+   "source": "08_bpe_merges.mmd",
+   "title": "The five BPE merge steps on the toy corpus",
+   "origin": "Day 2 notebook, section 2",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "09_transformer_architecture.svg",
+   "source": "09_transformer_architecture.mmd",
+   "title": "The TinyGPT: embeddings, six blocks, head and loss",
+   "origin": "Day 2 notebook, section 3",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "10_training_loop.svg",
+   "source": "10_training_loop.mmd",
+   "title": "The training loop, the learning-rate schedule, and how over-fitting shows",
+   "origin": "Day 2 notebook, section 3",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "11_adaptation_paths.svg",
+   "source": "11_adaptation_paths.mmd",
+   "title": "Full fine-tuning against LoRA, with the measured bits per character",
+   "origin": "Day 2 notebook, section 4",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "12_evaluation_pipeline.svg",
+   "source": "12_evaluation_pipeline.mmd",
+   "title": "Scoring the machines against your corrections, and the round trip",
+   "origin": "Day 2 notebook, section 5",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "13_bpc_domains.svg",
+   "source": "13_bpc_domains.mmd",
+   "title": "The domain gap between written and spoken isiZulu",
+   "origin": "Day 2 notebook, section 4",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "14_collectors_choice.svg",
+   "source": "14_collectors_choice.mmd",
+   "title": "Why the YouTube collector today, and where POPIA applies",
+   "origin": "Day 2 notebook, section 0",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "15_licensing_and_consent.svg",
+   "source": "15_licensing_and_consent.mmd",
+   "title": "Licence, credit, privacy and the dataset card",
+   "origin": "Day 2 notebook, section 0",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "16_sharing_outputs.svg",
+   "source": "16_sharing_outputs.mmd",
+   "title": "What a run produces, and where it goes",
+   "origin": "Day 2 notebook, section 6",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "17_token_tax_explained.svg",
+   "source": "17_token_tax_explained.mmd",
+   "title": "Why the lesson pays a lower token tax than Day 1",
+   "origin": "Day 2 notebook, section 2",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "18_session_map.svg",
+   "source": "18_session_map.mmd",
+   "title": "The shape of the three-hour session",
+   "origin": "Day 2 notebook, session plan",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "19_translator_architecture.svg",
+   "source": "19_translator_architecture.mmd",
+   "title": "The Day 1 translator: the runtime path and the data and training loop",
+   "origin": "Day 1 notebook, the translator figure",
+   "group": "Day 1 and Day 2"
+  },
+  {
+   "file": "20_gemm.svg",
+   "source": "20_gemm.mmd",
+   "title": "Almost all of a transformer is matrix multiplication: Y = X · W and its 2mkn FLOPs",
+   "origin": "Day 3 slides, lecture 1",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "21_memory_hierarchy.svg",
+   "source": "21_memory_hierarchy.mmd",
+   "title": "The memory hierarchy: HBM/GDDR, on-chip SRAM, registers and tensor cores",
+   "origin": "Day 3 slides, lecture 1",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "22_roofline.svg",
+   "source": "22_roofline.mmd",
+   "title": "The roofline: compute-bound or memory-bound",
+   "origin": "Day 3 slides, lecture 1",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "23_inference_memory.svg",
+   "source": "23_inference_memory.mmd",
+   "title": "Memory to run a model: weights, KV cache and the four precisions",
+   "origin": "Day 3 slides, lecture 2",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "24_training_memory.svg",
+   "source": "24_training_memory.mmd",
+   "title": "Memory to train a model: the sixteen bytes per parameter, LoRA and QLoRA",
+   "origin": "Day 3 slides, lecture 2",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "25_compute_model.svg",
+   "source": "25_compute_model.mmd",
+   "title": "Compute to train (6ND) and to generate (2N), Chinchilla and the African multiplier",
+   "origin": "Day 3 slides, lecture 2",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "26_gpu_access_routes.svg",
+   "source": "26_gpu_access_routes.mmd",
+   "title": "The seven routes to affordable GPUs, and the efficiency that multiplies them",
+   "origin": "Day 3 slides, lecture 2",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "27_training_cost_planner.svg",
+   "source": "27_training_cost_planner.mmd",
+   "title": "The training-cost planner, from assumptions to rand",
+   "origin": "Day 3 slides, lab 3c",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "28_what_fits_where.svg",
+   "source": "28_what_fits_where.mmd",
+   "title": "What fits where: inference and training memory against the hardware",
+   "origin": "Day 3 slides, lab 3b",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "29_scale_wall_clock.svg",
+   "source": "29_scale_wall_clock.mmd",
+   "title": "How long each run takes on one, eight or 6 912 H100s",
+   "origin": "Day 3 slides, lab 3c",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "30_token_tax_compute_tax.svg",
+   "source": "30_token_tax_compute_tax.mmd",
+   "title": "The token tax as a compute tax: what an answer costs in each language",
+   "origin": "Day 3 slides, lab 3c",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "31_gpu_benchmark.svg",
+   "source": "31_gpu_benchmark.mmd",
+   "title": "Benchmarking your GPU against the datasheet, and the MFU it reaches",
+   "origin": "Day 3 slides, lab 3a",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "32_quantisation_check.svg",
+   "source": "32_quantisation_check.mmd",
+   "title": "The memory calculator against reality, from fp32 to 4-bit",
+   "origin": "Day 3 slides, lab 3b",
+   "group": "Day 3 and Day 4"
+  },
+  {
+   "file": "33_rack_to_pod_to_campus.svg",
+   "source": "33_rack_to_pod_to_campus.mmd",
+   "title": "Rack to pod to campus: 100 kW per rack, 1.26 MW per pod, 10.08 MW on the campus",
+   "origin": "Day 4 slides, lecture 1",
+   "group": "Day 5"
+  },
+  {
+   "file": "34_campus_layout.svg",
+   "source": "34_campus_layout.mmd",
+   "title": "The campus: eight pods and the cooling, power and solar yards",
+   "origin": "Day 4 slides, lecture 1",
+   "group": "Day 5"
+  },
+  {
+   "file": "35_pod_interior.svg",
+   "source": "35_pod_interior.mmd",
+   "title": "Inside a pod: the racks around a contained hot aisle",
+   "origin": "Day 4 slides, lecture 1",
+   "group": "Day 5"
+  },
+  {
+   "file": "36_hot_aisle_dlc.svg",
+   "source": "36_hot_aisle_dlc.mmd",
+   "title": "Direct-to-chip liquid: the manifolds, the glycol loop and the heat it carries",
+   "origin": "Day 4 slides, lecture 1",
+   "group": "Day 5"
+  },
+  {
+   "file": "37_cooling_loop.svg",
+   "source": "37_cooling_loop.mmd",
+   "title": "Cooling: liquid first, compressors last, and the annual PUE it gives",
+   "origin": "Day 4 slides, lecture 1",
+   "group": "Day 5"
+  },
+  {
+   "file": "38_power_architecture.svg",
+   "source": "38_power_architecture.mmd",
+   "title": "Power designed for load-shedding: two independent paths, BESS, diesel and solar",
+   "origin": "Day 4 slides, lecture 1",
+   "group": "Day 5"
+  },
+  {
+   "file": "39_loadshedding_sequence.svg",
+   "source": "39_loadshedding_sequence.mmd",
+   "title": "The ride-through: UPS, then the BESS island, then the generators",
+   "origin": "Day 4 slides, lab 4c",
+   "group": "Day 5"
+  },
+  {
+   "file": "40_siting_mcda.svg",
+   "source": "40_siting_mcda.mmd",
+   "title": "The QGIS multi-criteria siting and the site it chooses",
+   "origin": "Day 4 slides, lecture 1",
+   "group": "Day 5"
+  },
+  {
+   "file": "41_highveld_physics.svg",
+   "source": "41_highveld_physics.mmd",
+   "title": "Highveld physics: thinner air, derated generators, and the free cooling",
+   "origin": "Day 4 slides, lecture 1",
+   "group": "Day 5"
+  },
+  {
+   "file": "42_efficiency_metrics.svg",
+   "source": "42_efficiency_metrics.mmd",
+   "title": "How efficiency is measured: PUE, WUE and CUE, and what PUE hides",
+   "origin": "Day 4 slides, lecture 2",
+   "group": "Day 5"
+  },
+  {
+   "file": "43_affordability_levers.svg",
+   "source": "43_affordability_levers.mmd",
+   "title": "The four levers of affordability",
+   "origin": "Day 4 slides, lecture 2",
+   "group": "Day 5"
+  },
+  {
+   "file": "44_energy_model_bin_method.svg",
+   "source": "44_energy_model_bin_method.mmd",
+   "title": "The bin-method energy model and its what-ifs",
+   "origin": "Day 4 slides, lab 4b",
+   "group": "Day 5"
+  },
+  {
+   "file": "45_gpu_hour_cost.svg",
+   "source": "45_gpu_hour_cost.mmd",
+   "title": "The true cost of a GPU-hour, and why utilisation is the biggest lever",
+   "origin": "Day 4 slides, lab 4c",
+   "group": "Day 5"
+  },
+  {
+   "file": "46_ai_operations.svg",
+   "source": "46_ai_operations.mmd",
+   "title": "Operating the facility with AI",
+   "origin": "Day 4 slides, lecture 2",
+   "group": "Day 5"
+  },
+  {
+   "file": "47_full_course_toolchain.svg",
+   "source": "47_full_course_toolchain.mmd",
+   "title": "The full course: QGIS, KiCad, FreeCAD, Godot and the applied AI labs",
+   "origin": "Day 4 slides",
+   "group": "Day 5"
+  },
+  {
+   "file": "48_day4_session_map.svg",
+   "source": "48_day4_session_map.mmd",
+   "title": "The shape of the three-hour session",
+   "origin": "Day 4 notebook, session plan",
+   "group": "Day 5"
+  },
+  {
+   "file": "49_mms_adapter_architecture.svg",
+   "source": "49_mms_adapter_architecture.mmd",
+   "title": "MMS: one shared base model and a small adapter per language",
+   "origin": "Day 5 slides, track A",
+   "group": "Day 5"
+  },
+  {
+   "file": "50_ctc_decoding.svg",
+   "source": "50_ctc_decoding.mmd",
+   "title": "CTC: every 20 ms a character or a blank, then collapse",
+   "origin": "Day 5 slides, track A",
+   "group": "Day 5"
+  },
+  {
+   "file": "51_error_metrics.svg",
+   "source": "51_error_metrics.mmd",
+   "title": "WER and CER, and why CER is fairer for isiZulu",
+   "origin": "Day 5 slides, track A",
+   "group": "Day 5"
+  },
+  {
+   "file": "52_data_sources_and_licences.svg",
+   "source": "52_data_sources_and_licences.mmd",
+   "title": "The three data sources and their licences",
+   "origin": "Day 5 notebook, section 1",
+   "group": "Day 5"
+  },
+  {
+   "file": "53_lab_pipeline.svg",
+   "source": "53_lab_pipeline.mmd",
+   "title": "The lab: the baseline on FLEURS, then your own voice",
+   "origin": "Day 5 notebook, sections 2 and 3",
+   "group": "Day 5"
+  },
+  {
+   "file": "54_adapter_transfer_comparison.svg",
+   "source": "54_adapter_transfer_comparison.mmd",
+   "title": "The surprise: English and isiXhosa adapters on isiZulu speech",
+   "origin": "Day 5 slides, lab A3",
+   "group": "Day 5"
+  },
+  {
+   "file": "55_new_adapter_training.svg",
+   "source": "55_new_adapter_training.mmd",
+   "title": "Wiping the adapter and training a new one from random weights",
+   "origin": "Day 5 notebook, section 4",
+   "group": "Day 5"
+  },
+  {
+   "file": "56_ours_vs_meta.svg",
+   "source": "56_ours_vs_meta.mmd",
+   "title": "How close the new adapter gets to Meta's own",
+   "origin": "Day 5 slides, lab A3",
+   "group": "Day 5"
+  },
+  {
+   "file": "57_track_b_lora_adaptation.svg",
+   "source": "57_track_b_lora_adaptation.mmd",
+   "title": "Track B: LoRA on Qwen2.5-0.5B, and what it saves",
+   "origin": "Day 5 slides, track B",
+   "group": "Day 5"
+  },
+  {
+   "file": "58_track_b_before_after.svg",
+   "source": "58_track_b_before_after.mmd",
+   "title": "Track B: bits per character before and after LoRA, transfer and forgetting",
+   "origin": "Day 5 slides, lab B3",
+   "group": "Day 5"
+  },
+  {
+   "file": "59_voice_privacy_flow.svg",
+   "source": "59_voice_privacy_flow.mmd",
+   "title": "Where your recordings go, and what is shared",
+   "origin": "Day 5 notebook, section 3",
+   "group": "Day 5"
+  },
+  {
+   "file": "60_week_map.svg",
+   "source": "60_week_map.mmd",
+   "title": "The week, from the token tax to isiZulu models",
+   "origin": "Day 5 notebook, wrap-up",
+   "group": "Day 5"
+  },
+  {
+   "file": "61_day5_session_map.svg",
+   "source": "61_day5_session_map.mmd",
+   "title": "The shape of the three-hour session",
+   "origin": "Day 5 notebook, session plan",
+   "group": "Day 5"
+  },
+  {
+   "file": "62_where_to_go_next.svg",
+   "source": "62_where_to_go_next.mmd",
+   "title": "Where to go next after the camp",
+   "origin": "Day 5 slides",
+   "group": "Day 5"
+  }
+ ]
+}

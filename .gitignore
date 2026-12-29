@@ -11,6 +11,9 @@ venv/
 # Intermediate stage results (regenerate with scripts/cascade_measurement.py)
 data/cache/
 
+# Build cache (the pinned Mermaid bundle the site builder downloads)
+.cache/
+
 # Large model artefacts stay out of the repository
 *.safetensors
 *.bin

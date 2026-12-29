@@ -1,0 +1,66 @@
+{
+  "source": "LLM for Africa Camp 2026, Day 5 slides, Track A lab A3 reference run (slides 14 and 17)",
+  "attribution": "Transcribed from the organisers' slides by this repository. These are the organisers' reference run, not a measurement made by this repository.",
+  "asr_adapters": [
+    {
+      "adapter": "English adapter (no isiZulu)",
+      "fleurs_wer": 36.3,
+      "fleurs_cer": 6.9,
+      "own_voice_cer": 7.3,
+      "slide": 17
+    },
+    {
+      "adapter": "isiXhosa adapter (no isiZulu)",
+      "fleurs_wer": 35.6,
+      "fleurs_cer": 6.8,
+      "own_voice_cer": 7.6,
+      "slide": 17
+    },
+    {
+      "adapter": "Ours: random start + 28 min of isiZulu",
+      "fleurs_wer": 33.9,
+      "fleurs_cer": 6.3,
+      "own_voice_cer": 6.7,
+      "slide": 17
+    },
+    {
+      "adapter": "Official MMS isiZulu adapter (Meta)",
+      "fleurs_wer": 32.2,
+      "fleurs_cer": 5.8,
+      "own_voice_cer": 6.4,
+      "slide": 17
+    }
+  ],
+  "lora_bpc": [
+    {
+      "corpus": "isiZulu (FLEURS)",
+      "before": 3.55,
+      "after": 2.13,
+      "change": -40
+    },
+    {
+      "corpus": "isiXhosa (FLEURS)",
+      "before": 3.66,
+      "after": 2.77,
+      "change": -24
+    },
+    {
+      "corpus": "Sepedi (FLEURS)",
+      "before": 3.58,
+      "after": 3.85,
+      "change": 7
+    },
+    {
+      "corpus": "English (FLEURS)",
+      "before": 1.09,
+      "after": 1.13,
+      "change": 4
+    },
+    {
+      "corpus": "isiZulu Wikipedia (held-out)",
+      "before": 3.01,
+      "after": 1.89,
+      "change": -37
+    }
+  ]
+}

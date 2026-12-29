@@ -1,0 +1,5 @@
+# The Streamlit twin of the Camp Explorer static site.
+# Installed automatically by Streamlit Community Cloud from this file.
+streamlit==1.41.1
+pandas==2.2.3
+pyarrow==17.0.0

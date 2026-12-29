@@ -1,0 +1,36 @@
+{
+ "languages_total": 12,
+ "spoken_total": 11,
+ "full_cascade": [
+  "isiZulu",
+  "English",
+  "isiXhosa",
+  "Afrikaans",
+  "Sepedi",
+  "Setswana",
+  "Xitsonga"
+ ],
+ "full_cascade_count": 7,
+ "full_cascade_rows": [
+  "isiZulu",
+  "English",
+  "isiXhosa",
+  "Afrikaans",
+  "Sepedi",
+  "Setswana",
+  "Xitsonga",
+  "Kiswahili"
+ ],
+ "not_served": [
+  "South African Sign Language"
+ ],
+ "checked_utc": "2026-12-15 11:45 UTC",
+ "device": "cpu",
+ "wikipedia_ratio": 554.3,
+ "token_tax": {
+  "NLLB-200": 1.2322,
+  "Qwen2.5 (general LLM)": 2.1817,
+  "GPT-2 (2019)": 2.4081
+ },
+ "diagram_count": 62
+}

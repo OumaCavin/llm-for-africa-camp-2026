@@ -1,0 +1,18 @@
+# The Streamlit theme for the Camp Explorer app.
+#
+# Streamlit reads .streamlit/config.toml from the directory the app is started in.
+# Streamlit Community Cloud starts the app from the repository root, so this file is
+# the one that applies there. The copy in streamlit_app/ is the one that applies when
+# you run the app from inside that folder.
+[theme]
+primaryColor = "#0b2545"
+backgroundColor = "#f6f5f1"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#12233f"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

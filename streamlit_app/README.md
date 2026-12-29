@@ -14,6 +14,18 @@ measured files in `data/`, so the two cannot drift apart.
 | Day 5 | `data/camp_reference_runs.json`: the organisers' reference run, transcribed |
 | Diagrams | The 62 Mermaid files in `diagrams/`, rendered to SVG by `scripts/build_site.py` |
 
+## The Python version it runs on
+
+**Set the Python version to 3.12 in the Streamlit Community Cloud settings.** That is the
+interpreter this app was tested against, and it is the one the pinned wheels in
+`requirements.txt` are built for. On Python 3.13 or 3.14 the older pins have no matching
+wheel, pip falls back to building them from source, and the app fails to start with "Error
+running app".
+
+The requirements carry both sets behind environment markers: the tested pins below Python 3.13,
+and a newer set with wheels for 3.13 and 3.14 above it. Either way the install resolves; the
+3.12 path is the one the CI job exercises.
+
 ## Publishing it on Streamlit Community Cloud
 
 **It is published: <https://llm-for-africa.streamlit.app/>.** The repository is the source of

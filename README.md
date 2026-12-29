@@ -49,7 +49,8 @@ build time, and none of them is typed in by hand.
 The Streamlit app is the interactive one: six tabs over the same measured files, with the coverage
 matrix filterable by language, stage and model. Streamlit Community Cloud serves it privately by
 default, so a visitor is asked to sign in with GitHub before the app opens. The static site is the
-same content without that step.
+same content without that step. It runs on Python 3.12; see
+[`streamlit_app/README.md`](streamlit_app/README.md) for why the version matters.
 
 The static site has **no runtime dependency at all**: the diagrams are rendered to SVG at build
 time, the data is bundled into a single JavaScript file, and the page loads with zero requests

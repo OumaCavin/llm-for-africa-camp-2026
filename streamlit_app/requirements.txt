@@ -1,5 +1,18 @@
 # The Streamlit twin of the Camp Explorer static site.
 # Installed automatically by Streamlit Community Cloud from this file.
-streamlit==1.41.1
-pandas==2.2.3
-pyarrow==17.0.0
+#
+# The pins below are the set this app was measured and tested against, on the
+# interpreter the deployment runs on (Python 3.12). They are marked so that a
+# newer interpreter picks a set with wheels that exist for it: pandas 2.2.3 has
+# no cp313 or cp314 wheel and pyarrow 17.0.0 has none past cp312, so on Python
+# 3.13 or newer pip would fall back to building them from source and the app
+# would fail to start. Keep the deployment on Python 3.12, or let the second
+# group resolve.
+
+streamlit==1.41.1; python_version < "3.13"
+pandas==2.2.3; python_version < "3.13"
+pyarrow==17.0.0; python_version < "3.13"
+
+streamlit>=1.45,<2; python_version >= "3.13"
+pandas>=2.2.3,<4; python_version >= "3.13"
+pyarrow>=17,<27; python_version >= "3.13"
